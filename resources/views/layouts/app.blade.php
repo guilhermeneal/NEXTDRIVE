@@ -89,6 +89,9 @@
         .price { color: #315b29; font-size: 1.45rem; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
 
         .catalog { padding-top: 58px; }
+        .page-intro { padding: 20px 0 30px; }
+        .page-intro h1 { margin: 14px 0 9px; font-size: clamp(2.25rem, 5vw, 3.7rem); line-height: 1; letter-spacing: -.065em; }
+        .page-intro p { max-width: 620px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
         .section-heading { margin-bottom: 22px; display: flex; align-items: end; justify-content: space-between; gap: 18px; }
         .section-heading h2 { margin: 7px 0 0; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -.055em; }
         .section-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
@@ -102,6 +105,7 @@
 
         .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
         .card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 5px 18px rgba(22,42,34,.035); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+        .card-link { display: block; height: 100%; }
         .card:hover { transform: translateY(-5px); border-color: #d4dfd2; box-shadow: var(--shadow); }
         .card-media { position: relative; overflow: hidden; aspect-ratio: 1.62; background: linear-gradient(135deg, #e9eee8, #dce5dc); }
         .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
@@ -134,8 +138,9 @@
         .contact-card { margin-top: 24px; padding: 16px; border-radius: 14px; color: #375c2c; background: #f0f6e8; font-size: .88rem; line-height: 1.55; }
         .contact-card a { font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
         .category-card { min-height: 190px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-        .category-card h2 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -.04em; }
+        .category-card h2 { margin: 18px 0 10px; font-size: 1.35rem; letter-spacing: -.04em; }
         .category-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; font-size: .88rem; }
+        .empty .button { margin-top: 18px; }
 
         .site-footer { border-top: 1px solid var(--line); background: #fff; }
         .footer-inner { width: min(1180px, 100% - 48px); min-height: 84px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .8rem; }

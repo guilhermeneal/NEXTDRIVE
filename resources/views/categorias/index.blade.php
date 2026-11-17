@@ -1,8 +1,29 @@
 @extends('layouts.app')
 
-@section('title', 'Categorias · Estrada')
+@section('title', 'Categorias · NextDrive')
 
 @section('content')
-    <section class="hero"><span class="eyebrow">Descubra por tipo</span><h1>Categorias</h1><p class="muted">Escolha a categoria do veículo que procura.</p></section>
-    <section class="grid">@forelse($categorias as $categoria)<article class="card"><div class="card-body"><h2><a href="{{ route('categorias.show', $categoria) }}">{{ $categoria->nome }}</a></h2><p class="muted">{{ $categoria->descricao ?: 'Explore os veículos desta categoria.' }}</p><span class="badge">{{ $categoria->veiculos_count }} anúncios</span></div></article>@empty<p class="empty">As categorias serão publicadas em breve.</p>@endforelse</section>
+    <section class="page-intro">
+        <span class="eyebrow">Escolha o seu estilo</span>
+        <h1>Um veículo para cada caminho.</h1>
+        <p>Explore as categorias da NextDrive e encontre o tipo de veículo que combina com os seus planos.</p>
+    </section>
+
+    <section class="grid" aria-label="Categorias de veículos">
+        @forelse($categorias as $categoria)
+            <article class="card category-card">
+                <div>
+                    <span class="badge">{{ $categoria->veiculos_count }} {{ $categoria->veiculos_count === 1 ? 'anúncio' : 'anúncios' }}</span>
+                    <h2><a href="{{ route('categorias.show', $categoria) }}">{{ $categoria->nome }}</a></h2>
+                    <p>{{ $categoria->descricao ?: 'Descubra os veículos disponíveis nesta categoria.' }}</p>
+                </div>
+                <a class="button button-dark" href="{{ route('categorias.show', $categoria) }}">Explorar categoria <span aria-hidden="true">↗</span></a>
+            </article>
+        @empty
+            <div class="empty">
+                <strong>As categorias estão a caminho.</strong>
+                <p>Estamos a preparar a seleção de veículos da NextDrive. Volte em breve.</p>
+            </div>
+        @endforelse
+    </section>
 @endsection

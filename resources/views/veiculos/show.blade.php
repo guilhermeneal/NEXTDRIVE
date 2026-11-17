@@ -1,11 +1,28 @@
 @extends('layouts.app')
 
-@section('title', $veiculo->marca.' '.$veiculo->modelo.' · Estrada')
+@section('title', $veiculo->marca.' '.$veiculo->modelo.' · NextDrive')
 
 @section('content')
-    <p><a class="muted" href="{{ route('veiculos.index') }}">← Voltar aos veículos</a></p>
+    <a class="detail-back" href="{{ route('veiculos.index') }}">← Voltar ao inventário</a>
+
     <article class="detail">
-        @if($veiculo->imagem_url)<img src="{{ $veiculo->imagem_url }}" alt="{{ $veiculo->marca }} {{ $veiculo->modelo }}">@else<div class="empty">Imagem não disponível</div>@endif
-        <div><span class="badge">{{ $veiculo->categoria->nome }}</span><h1>{{ $veiculo->marca }} {{ $veiculo->modelo }}</h1><p class="price">{{ number_format((float) $veiculo->preco, 2, ',', '.') }} €</p><p>{{ $veiculo->ano }} · {{ number_format($veiculo->quilometragem, 0, ',', '.') }} km</p><p>{{ $veiculo->descricao }}</p><p class="muted">Para mais informações, contacte <a href="mailto:contacto@estrada.pt">contacto@estrada.pt</a>.</p></div>
+        <div class="detail-media">
+            @if($veiculo->imagem_url)
+                <img src="{{ $veiculo->imagem_url }}" alt="{{ $veiculo->marca }} {{ $veiculo->modelo }}">
+            @else
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='650' viewBox='0 0 900 650'%3E%3Crect width='900' height='650' fill='%23e9eee8'/%3E%3Cpath d='M138 402h624l-58-122H278z' fill='%237d9684'/%3E%3Cpath d='m276 280 60-73h204l57 73' fill='%23aebdb0'/%3E%3Ccircle cx='281' cy='417' r='53' fill='%232d4838'/%3E%3Ccircle cx='642' cy='417' r='53' fill='%232d4838'/%3E%3C/svg%3E" alt="Imagem não disponível">
+            @endif
+        </div>
+        <div class="detail-content">
+            <span class="badge">{{ $veiculo->categoria->nome }}</span>
+            <h1>{{ $veiculo->marca }} {{ $veiculo->modelo }}</h1>
+            <p class="price">{{ number_format((float) $veiculo->preco, 2, ',', '.') }} €</p>
+            <div class="detail-specs">
+                <span class="spec">{{ $veiculo->ano }}</span>
+                <span class="spec">{{ number_format($veiculo->quilometragem, 0, ',', '.') }} km</span>
+            </div>
+            <p class="detail-description">{{ $veiculo->descricao }}</p>
+            <div class="contact-card">Quer saber mais sobre este veículo? <a href="mailto:contacto@nextdrive.pt">Fale com a equipa NextDrive</a>.</div>
+        </div>
     </article>
 @endsection
