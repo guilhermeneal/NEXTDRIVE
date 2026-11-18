@@ -5,6 +5,17 @@
 @section('content')
     <a class="detail-back" href="{{ route('veiculos.index') }}">← Voltar ao inventário</a>
 
+    @auth
+        <div class="management-actions">
+            <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.edit', $veiculo) }}">Editar anúncio</a>
+            <form method="POST" action="{{ route('gestao.veiculos.destroy', $veiculo) }}">
+                @csrf
+                @method('DELETE')
+                <button class="button button-danger" type="submit">Eliminar anúncio</button>
+            </form>
+        </div>
+    @endauth
+
     <article class="detail">
         <div class="detail-media">
             @if($veiculo->imagem_url)

@@ -15,14 +15,14 @@
         </div>
         <div class="hero-art" aria-hidden="true">
             <svg class="hero-car" viewBox="0 0 520 280" fill="none">
-                <path d="m71 177 22-55c5-12 16-20 29-22l59-10 43-45c10-10 23-15 37-15h88c15 0 28 7 37 19l36 48 48 12c16 4 27 17 29 33l5 35v25c0 11-9 20-20 20h-17a42 42 0 0 0-83 0H180a42 42 0 0 0-83 0H81c-11 0-20-9-20-20v-16c0-4 4-8 10-9Z" fill="url(#carPaint)" stroke="#E6F4D6" stroke-width="4" stroke-linejoin="round"/>
-                <path d="m192 91 42-43c7-7 16-11 26-11h83c10 0 19 5 25 13l31 41H192Z" fill="#233F35" stroke="#DCECCB" stroke-width="3" stroke-linejoin="round"/>
-                <path d="m249 43-4 46m87-52 27 52" stroke="#C8F169" stroke-width="3"/>
-                <path d="M98 137h44m242 0h54" stroke="#C8F169" stroke-width="7" stroke-linecap="round"/>
-                <circle cx="139" cy="204" r="30" fill="#10271F" stroke="#C8F169" stroke-width="5"/><circle cx="139" cy="204" r="11" fill="#DDE8D6"/>
-                <circle cx="377" cy="204" r="30" fill="#10271F" stroke="#C8F169" stroke-width="5"/><circle cx="377" cy="204" r="11" fill="#DDE8D6"/>
-                <path d="M62 237h402" stroke="#A8C09F" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
-                <defs><linearGradient id="carPaint" x1="61" x2="495" y1="68" y2="221" gradientUnits="userSpaceOnUse"><stop stop-color="#557661"/><stop offset="1" stop-color="#1E3C30"/></linearGradient></defs>
+                <path d="m71 177 22-55c5-12 16-20 29-22l59-10 43-45c10-10 23-15 37-15h88c15 0 28 7 37 19l36 48 48 12c16 4 27 17 29 33l5 35v25c0 11-9 20-20 20h-17a42 42 0 0 0-83 0H180a42 42 0 0 0-83 0H81c-11 0-20-9-20-20v-16c0-4 4-8 10-9Z" fill="url(#carPaint)" stroke="#f5dcde" stroke-width="4" stroke-linejoin="round"/>
+                <path d="m192 91 42-43c7-7 16-11 26-11h83c10 0 19 5 25 13l31 41H192Z" fill="#66141d" stroke="#f2d4d6" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m249 43-4 46m87-52 27 52" stroke="#f04452" stroke-width="3"/>
+                <path d="M98 137h44m242 0h54" stroke="#f04452" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="139" cy="204" r="30" fill="#1b1112" stroke="#f04452" stroke-width="5"/><circle cx="139" cy="204" r="11" fill="#e9dedf"/>
+                <circle cx="377" cy="204" r="30" fill="#1b1112" stroke="#f04452" stroke-width="5"/><circle cx="377" cy="204" r="11" fill="#e9dedf"/>
+                <path d="M62 237h402" stroke="#ba8b8f" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+                <defs><linearGradient id="carPaint" x1="61" x2="495" y1="68" y2="221" gradientUnits="userSpaceOnUse"><stop stop-color="#a52a34"/><stop offset="1" stop-color="#78151f"/></linearGradient></defs>
             </svg>
             <div class="hero-note">Escolhas que fazem sentido<strong>Descubra a NextDrive</strong></div>
         </div>
@@ -47,6 +47,13 @@
             </div>
             <span class="results-count">{{ $veiculos->total() }} {{ $veiculos->total() === 1 ? 'anúncio disponível' : 'anúncios disponíveis' }}</span>
         </div>
+
+        @auth
+            <div class="management-actions">
+                <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.index') }}">Gerir anúncios</a>
+                <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.create') }}">Adicionar veículo</a>
+            </div>
+        @endauth
 
         <form class="filters" method="GET" action="{{ route('veiculos.index') }}">
             <input class="input search" type="search" name="pesquisa" value="{{ request('pesquisa') }}" placeholder="Marca, modelo ou descrição" aria-label="Pesquisar veículos">

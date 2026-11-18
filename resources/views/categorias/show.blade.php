@@ -5,6 +5,17 @@
 @section('content')
     <a class="detail-back" href="{{ route('categorias.index') }}">← Todas as categorias</a>
 
+    @auth
+        <div class="management-actions">
+            <a class="button button-quiet-dark" href="{{ route('gestao.categorias.edit', $categoria) }}">Editar categoria</a>
+            <form method="POST" action="{{ route('gestao.categorias.destroy', $categoria) }}">
+                @csrf
+                @method('DELETE')
+                <button class="button button-danger" type="submit">Eliminar categoria</button>
+            </form>
+        </div>
+    @endauth
+
     <section class="page-intro">
         <span class="eyebrow">Categoria NextDrive</span>
         <h1>{{ $categoria->nome }}</h1>

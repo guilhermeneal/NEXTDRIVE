@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categoria;
 use App\Models\Veiculo;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class VeiculoController extends Controller
@@ -47,5 +48,92 @@ class VeiculoController extends Controller
         $veiculo->load('categoria');
 
         return view('veiculos.show', compact('veiculo'));
+    }
+
+    public function adminIndex(): View
+    {
+        $veiculos = Veiculo::query()->with('categoria')->latest()->paginate(15);
+
+        return view('gestao.veiculos.index', compact('veiculos'));
+    }
+
+    public function create(): View
+    {
+        $veiculo = new Veiculo();
+        $categorias = Categoria::query()->orderBy('nome')->get();
+
+        return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $dados = $this->validarVeiculo($request);
+        $dados['vendido'] = $request->boolean('vendido');
+        $veiculo = Veiculo::create($dados);
+
+        return redirect()->route('gestao.veiculos.index')
+            ->with('status', "O anúncio {$veiculo->marca} {$veiculo->modelo} foi criado.");
+    }
+
+    public function edit(Veiculo $veiculo): View
+    {
+        $categorias = Categoria::query()->orderBy('nome')->get();
+
+        return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
+    }
+
+    public function update(Request $request, Veiculo $veiculo): RedirectResponse
+    {
+        $dados = $this->validarVeiculo($request);
+        $dados['vendido'] = $request->boolean('vendido');
+        $veiculo->update($dados);
+
+        return redirect()->route('gestao.veiculos.index')
+            ->with('status', "O anúncio {$veiculo->marca} {$veiculo->modelo} foi atualizado.");
+    }
+
+    public function destroy(Veiculo $veiculo): RedirectResponse
+    {
+        $nome = "{$veiculo->marca} {$veiculo->modelo}";
+        $veiculo->delete();
+
+        return redirect()->route('gestao.veiculos.index')
+            ->with('status', "O anúncio {$nome} foi eliminado.");
+    }
+
+    private function validarVeiculo(Request $request): array
+    {
+        $anoMaximo = (int) now()->format('Y') + 1;
+
+        return $request->validate([
+            'categoria_id' => ['required', 'integer', 'exists:categorias,id'],
+            'marca' => ['required', 'string', 'min:2', 'max:80'],
+            'modelo' => ['required', 'string', 'min:1', 'max:120'],
+            'ano' => ['required', 'integer', 'between:1900,'.$anoMaximo],
+            'preco' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
+            'quilometragem' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'descricao' => ['required', 'string', 'min:20', 'max:5000'],
+            'imagem_url' => ['nullable', 'url', 'max:2048'],
+            'vendido' => ['sometimes', 'boolean'],
+        ], [
+            'categoria_id.required' => 'Selecione uma categoria.',
+            'categoria_id.exists' => 'A categoria selecionada já não existe.',
+            'marca.required' => 'Indique a marca do veículo.',
+            'marca.min' => 'A marca deve ter pelo menos 2 caracteres.',
+            'marca.max' => 'A marca não pode ultrapassar 80 caracteres.',
+            'modelo.required' => 'Indique o modelo do veículo.',
+            'modelo.max' => 'O modelo não pode ultrapassar 120 caracteres.',
+            'ano.required' => 'Indique o ano do veículo.',
+            'ano.between' => "O ano deve estar entre 1900 e {$anoMaximo}.",
+            'preco.required' => 'Indique o preço do veículo.',
+            'preco.numeric' => 'O preço deve ser um valor numérico.',
+            'preco.min' => 'O preço não pode ser negativo.',
+            'quilometragem.required' => 'Indique a quilometragem.',
+            'quilometragem.integer' => 'A quilometragem deve ser um número inteiro.',
+            'quilometragem.min' => 'A quilometragem não pode ser negativa.',
+            'descricao.required' => 'Escreva uma descrição do veículo.',
+            'descricao.min' => 'A descrição deve ter pelo menos 20 caracteres.',
+            'imagem_url.url' => 'Indique um endereço web válido para a imagem.',
+        ]);
     }
 }

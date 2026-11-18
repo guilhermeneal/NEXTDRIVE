@@ -26,4 +26,11 @@
             </div>
         @endforelse
     </section>
+
+    @auth
+        <div class="management-actions">
+            <a class="button button-quiet-dark" href="{{ route('gestao.categorias.index') }}">Gerir categorias</a>
+            <a class="button button-quiet-dark" href="{{ route('gestao.categorias.create') }}">Adicionar categoria</a>
+        </div>
+    @endauth
 @endsection
