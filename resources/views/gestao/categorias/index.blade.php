@@ -14,7 +14,7 @@
         <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.index') }}">Gerir veículos</a>
     </div>
 
-    @include('gestao.partials.messages')
+    @include('partials.feedback')
 
     <div class="management-list">
         @forelse($categorias as $categoria)

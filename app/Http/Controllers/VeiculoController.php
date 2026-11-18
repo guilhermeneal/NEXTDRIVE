@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Categoria;
 use App\Models\Veiculo;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class VeiculoController extends Controller
@@ -23,7 +23,7 @@ class VeiculoController extends Controller
 
         $veiculos = Veiculo::query()
             ->with('categoria')
-            ->where('vendido', false)
+            ->disponivel()
             ->when($request->filled('pesquisa'), function ($query) use ($request) {
                 $termo = trim((string) $request->query('pesquisa'));
                 $query->where(function ($subquery) use ($termo) {
@@ -38,7 +38,7 @@ class VeiculoController extends Controller
             ->withQueryString();
 
         $categorias = Categoria::query()->orderBy('nome')->get();
-        $destaque = Veiculo::query()->with('categoria')->where('vendido', false)->inRandomOrder()->first();
+        $destaque = Veiculo::query()->disponivel()->with('categoria')->inRandomOrder()->first();
 
         return view('veiculos.index', compact('veiculos', 'categorias', 'destaque', 'ordenacao'));
     }
@@ -59,7 +59,7 @@ class VeiculoController extends Controller
 
     public function create(): View
     {
-        $veiculo = new Veiculo();
+        $veiculo = new Veiculo;
         $categorias = Categoria::query()->orderBy('nome')->get();
 
         return view('gestao.veiculos.form', compact('veiculo', 'categorias'));

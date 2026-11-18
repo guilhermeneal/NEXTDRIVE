@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\VeiculoController;
 use Illuminate\Support\Facades\Route;
@@ -8,9 +9,19 @@ Route::get('/', [VeiculoController::class, 'index'])->name('veiculos.index');
 Route::get('/veiculos/{veiculo}', [VeiculoController::class, 'show'])->name('veiculos.show');
 Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
 Route::get('/categorias/{categoria}', [CategoriaController::class, 'show'])->name('categorias.show');
+Route::view('/contactos', 'contactos.index')->name('contactos.index');
 
-Route::middleware('auth')->prefix('gestao')->name('gestao.')->group(function () {
-    Route::get('/', fn () => redirect()->route('gestao.veiculos.index'))->name('index');
+Route::middleware('guest')->group(function () {
+    Route::get('/registo', [AuthController::class, 'showRegister'])->name('registo');
+    Route::post('/registo', [AuthController::class, 'register'])->name('registo.store');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/conta', [AuthController::class, 'account'])->middleware('auth')->name('conta');
+
+Route::middleware(['auth', 'admin'])->prefix('gestao')->name('gestao.')->group(function () {
+    Route::redirect('/', '/gestao/veiculos')->name('index');
 
     Route::get('/veiculos', [VeiculoController::class, 'adminIndex'])->name('veiculos.index');
     Route::get('/veiculos/create', [VeiculoController::class, 'create'])->name('veiculos.create');

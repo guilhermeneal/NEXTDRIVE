@@ -12,7 +12,7 @@
         <p>Defina o nome e uma descrição breve para a categoria.</p>
     </section>
 
-    @include('gestao.partials.messages')
+    @include('partials.feedback')
 
     <form class="management-form" method="POST" action="{{ $aEditar ? route('gestao.categorias.update', $categoria) : route('gestao.categorias.store') }}">
         @csrf

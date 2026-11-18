@@ -6,6 +6,7 @@
     <a class="detail-back" href="{{ route('categorias.index') }}">← Todas as categorias</a>
 
     @auth
+        @if(auth()->user()->is_admin)
         <div class="management-actions">
             <a class="button button-quiet-dark" href="{{ route('gestao.categorias.edit', $categoria) }}">Editar categoria</a>
             <form method="POST" action="{{ route('gestao.categorias.destroy', $categoria) }}">
@@ -14,6 +15,7 @@
                 <button class="button button-danger" type="submit">Eliminar categoria</button>
             </form>
         </div>
+    @endif
     @endauth
 
     <section class="page-intro">
@@ -35,7 +37,7 @@
                             @if($veiculo->imagem_url)
                                 <img src="{{ $veiculo->imagem_url }}" alt="{{ $veiculo->marca }} {{ $veiculo->modelo }}" loading="lazy">
                             @else
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='440' viewBox='0 0 720 440'%3E%3Crect width='720' height='440' fill='%23e9eee8'/%3E%3Cpath d='M132 276h456l-42-88H234z' fill='%237d9684'/%3E%3Cpath d='m232 188 45-52h151l42 52' fill='%23aebdb0'/%3E%3Ccircle cx='236' cy='286' r='37' fill='%232d4838'/%3E%3Ccircle cx='500' cy='286' r='37' fill='%232d4838'/%3E%3C/svg%3E" alt="Imagem não disponível" loading="lazy">
+                                <img src="{{ asset('images/vehicle-placeholder.svg') }}" alt="Imagem não disponível" loading="lazy">
                             @endif
                         </div>
                         <div class="card-body">

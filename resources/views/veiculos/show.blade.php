@@ -6,6 +6,7 @@
     <a class="detail-back" href="{{ route('veiculos.index') }}">← Voltar ao inventário</a>
 
     @auth
+        @if(auth()->user()->is_admin)
         <div class="management-actions">
             <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.edit', $veiculo) }}">Editar anúncio</a>
             <form method="POST" action="{{ route('gestao.veiculos.destroy', $veiculo) }}">
@@ -14,6 +15,7 @@
                 <button class="button button-danger" type="submit">Eliminar anúncio</button>
             </form>
         </div>
+    @endif
     @endauth
 
     <article class="detail">
@@ -21,7 +23,7 @@
             @if($veiculo->imagem_url)
                 <img src="{{ $veiculo->imagem_url }}" alt="{{ $veiculo->marca }} {{ $veiculo->modelo }}">
             @else
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='650' viewBox='0 0 900 650'%3E%3Crect width='900' height='650' fill='%23e9eee8'/%3E%3Cpath d='M138 402h624l-58-122H278z' fill='%237d9684'/%3E%3Cpath d='m276 280 60-73h204l57 73' fill='%23aebdb0'/%3E%3Ccircle cx='281' cy='417' r='53' fill='%232d4838'/%3E%3Ccircle cx='642' cy='417' r='53' fill='%232d4838'/%3E%3C/svg%3E" alt="Imagem não disponível">
+                <img src="{{ asset('images/vehicle-placeholder.svg') }}" alt="Imagem não disponível">
             @endif
         </div>
         <div class="detail-content">

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categoria;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -12,14 +12,14 @@ class CategoriaController extends Controller
 {
     public function index(): View
     {
-        $categorias = Categoria::query()->withCount(['veiculos' => fn ($query) => $query->where('vendido', false)])->orderBy('nome')->get();
+        $categorias = Categoria::query()->withCount(['veiculos' => fn ($query) => $query->disponivel()])->orderBy('nome')->get();
 
         return view('categorias.index', compact('categorias'));
     }
 
     public function show(Categoria $categoria): View
     {
-        $categoria->load(['veiculos' => fn ($query) => $query->where('vendido', false)->latest()]);
+        $categoria->load(['veiculos' => fn ($query) => $query->disponivel()->latest()]);
 
         return view('categorias.show', compact('categoria'));
     }
@@ -33,7 +33,7 @@ class CategoriaController extends Controller
 
     public function create(): View
     {
-        return view('gestao.categorias.form', ['categoria' => new Categoria()]);
+        return view('gestao.categorias.form', ['categoria' => new Categoria]);
     }
 
     public function store(Request $request): RedirectResponse

@@ -17,7 +17,6 @@
             --forest: #7f151d;
             --forest-deep: #1b1112;
             --lime: #f04452;
-            --lime-dark: #d92736;
             --shadow: 0 18px 50px rgba(35, 12, 14, .12);
             font-family: Inter, "Segoe UI", Arial, sans-serif;
             color: var(--ink);
@@ -54,7 +53,7 @@
         .nav-links { display: flex; align-items: center; gap: 34px; color: #d0c5c6; font-size: .9rem; font-weight: 600; }
         .nav-links a { transition: color .18s ease; }
         .nav-links a:hover { color: #b31f2b; }
-        .nav-cta { padding: 11px 17px; border-radius: 999px; color: white; background: var(--forest); font-size: .86rem; font-weight: 700; transition: background .18s ease, transform .18s ease; }
+        .nav-cta { border: 0; cursor: pointer; padding: 11px 17px; border-radius: 999px; color: white; background: var(--forest); font-size: .86rem; font-weight: 700; transition: background .18s ease, transform .18s ease; }
         .nav-cta:hover { background: var(--forest-deep); transform: translateY(-1px); }
 
         .container { width: min(1180px, 100% - 48px); margin: 0 auto; padding: 36px 0 76px; }
@@ -144,8 +143,10 @@
 
         .management-actions { margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
         .management-actions.compact { margin: 0; justify-content: flex-end; }
+        .auth-form { max-width: 720px; margin: 0 auto; }
+        .auth-actions { margin: 24px 0 0; }
         .button-quiet-dark { color: var(--forest); border-color: #514144; background: var(--surface); }
-        .button-quiet-dark:hover { background: #f5eeee; }
+        .button-quiet-dark:hover { background: #302728; }
         .button-danger { color: #ff9aa1; border-color: #653038; background: #321b1e; }
         .button-danger:hover { background: #fce6e7; }
         .management-list { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
@@ -222,12 +223,24 @@
             <div class="nav-links">
                 <a href="{{ route('veiculos.index') }}">Veículos</a>
                 <a href="{{ route('categorias.index') }}">Categorias</a>
-                <a href="mailto:contacto@nextdrive.pt">Contactos</a>
+                <a href="{{ route('contactos.index') }}">Contactos</a>
                 @auth
-                    <a href="{{ route('gestao.veiculos.index') }}">Gestão</a>
+                    <a href="{{ route('conta') }}">A minha conta</a>
+                    @if(auth()->user()->is_admin)
+                        <a href="{{ route('gestao.veiculos.index') }}">Gestão</a>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}">Entrar</a>
                 @endauth
             </div>
-            <a class="nav-cta" href="{{ route('veiculos.index') }}#inventario">Ver inventário <span aria-hidden="true">↗</span></a>
+            @guest
+                <a class="nav-cta" href="{{ route('registo') }}">Criar conta</a>
+            @else
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="nav-cta" type="submit">Sair</button>
+                </form>
+            @endguest
         </nav>
     </header>
 

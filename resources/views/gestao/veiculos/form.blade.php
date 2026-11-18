@@ -12,7 +12,7 @@
         <p>Preencha os dados do anúncio. Os campos assinalados são obrigatórios.</p>
     </section>
 
-    @include('gestao.partials.messages')
+    @include('partials.feedback')
 
     <form class="management-form" method="POST" action="{{ $aEditar ? route('gestao.veiculos.update', $veiculo) : route('gestao.veiculos.store') }}">
         @csrf
