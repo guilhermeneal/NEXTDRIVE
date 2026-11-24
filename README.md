@@ -31,3 +31,23 @@ Uma categoria (carros, motas ou comerciais) pode conter vários veículos. Cada 
 - A gestão de veículos e categorias está reservada a administradores.
 - Para promover uma conta já registada, execute `php artisan usuarios:promover-admin email@exemplo.pt`.
 - Para entrar no Laragon, use `http://localhost/NEXTDRIVE/login` e `http://localhost/NEXTDRIVE/registo`.
+
+O Laravel Breeze está instalado como dependência de desenvolvimento. Os controllers de registo e sessão e o pedido PHP de login seguem o scaffolding Breeze, mantendo os formulários Blade e o layout NextDrive. O login limita tentativas repetidas; o logout invalida a sessão. O registo cria sempre uma conta normal e não aceita permissões administrativas enviadas pelo formulário.
+
+| Perfil | Permissões |
+| --- | --- |
+| Visitante | Consultar veículos, categorias e contactos; registar-se ou iniciar sessão. |
+| Utilizador | Todas as páginas públicas e a sua área `/conta`. |
+| Administrador | Todas as permissões de utilizador e gestão CRUD de veículos e categorias. |
+
+As rotas de gestão exigem a sessão `auth` e o middleware `admin`. A coluna `users.is_admin` define o perfil; uma conta só é promovida através do comando Artisan indicado acima.
+
+## Upload de imagens (Cloudinary)
+
+Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET` no `.env` usando os valores da consola Cloudinary. Nunca publique o API secret.
+
+Os formulários de gestão aceitam imagens JPG, PNG e WebP até 5 MB. A migration `2026_11_23_000001_add_cloudinary_images_to_catalog` acrescenta os campos de imagem para veículos e categorias; execute `php artisan migrate` depois de atualizar o projeto.
+
+## Base de dados Aiven
+
+Para criar o serviço MySQL no Aiven, configurar o `.env` com TLS e executar as migrations, segue [docs/aiven-setup.md](docs/aiven-setup.md). Mantém os dados de ligação e a palavra-passe fora do GitHub.

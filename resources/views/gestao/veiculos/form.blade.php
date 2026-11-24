@@ -14,7 +14,7 @@
 
     @include('partials.feedback')
 
-    <form class="management-form" method="POST" action="{{ $aEditar ? route('gestao.veiculos.update', $veiculo) : route('gestao.veiculos.store') }}">
+    <form class="management-form" method="POST" enctype="multipart/form-data" action="{{ $aEditar ? route('gestao.veiculos.update', $veiculo) : route('gestao.veiculos.store') }}">
         @csrf
         @if($aEditar) @method('PUT') @endif
 
@@ -43,9 +43,13 @@
             <label class="form-field">Quilometragem *
                 <input class="input" type="number" name="quilometragem" value="{{ old('quilometragem', $veiculo->quilometragem ?? 0) }}" min="0" max="4294967295" step="1" required>
             </label>
-            <label class="form-field form-wide">URL da imagem
-                <input class="input" type="url" name="imagem_url" value="{{ old('imagem_url', $veiculo->imagem_url) }}" maxlength="2048" placeholder="https://...">
-                <small>O carregamento direto para o Cloudinary será configurado na integração de imagens.</small>
+            <label class="form-field form-wide">Imagem do veículo
+                <input class="input" type="file" name="imagem" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG ou WebP. Tamanho máximo: 5 MB.</small>
+                @if($veiculo->imagem_url)
+                    <img class="upload-preview" src="{{ $veiculo->imagem_url }}" alt="Imagem atual do veículo">
+                    <small>Escolha outra imagem apenas se quiser substituir a atual.</small>
+                @endif
             </label>
             <label class="form-field form-wide">Descrição *
                 <textarea class="input" name="descricao" rows="5" minlength="20" maxlength="5000" required>{{ old('descricao', $veiculo->descricao) }}</textarea>

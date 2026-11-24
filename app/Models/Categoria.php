@@ -10,7 +10,7 @@ class Categoria extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nome', 'descricao'];
+    protected $fillable = ['nome', 'descricao', 'imagem_url', 'imagem_public_id'];
 
     public function veiculos(): HasMany
     {

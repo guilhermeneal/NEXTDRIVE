@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\VeiculoController;
 use Illuminate\Support\Facades\Route;
@@ -11,14 +11,7 @@ Route::get('/categorias', [CategoriaController::class, 'index'])->name('categori
 Route::get('/categorias/{categoria}', [CategoriaController::class, 'show'])->name('categorias.show');
 Route::view('/contactos', 'contactos.index')->name('contactos.index');
 
-Route::middleware('guest')->group(function () {
-    Route::get('/registo', [AuthController::class, 'showRegister'])->name('registo');
-    Route::post('/registo', [AuthController::class, 'register'])->name('registo.store');
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-});
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::get('/conta', [AuthController::class, 'account'])->middleware('auth')->name('conta');
+Route::get('/conta', [AccountController::class, 'show'])->middleware('auth')->name('conta');
 
 Route::middleware(['auth', 'admin'])->prefix('gestao')->name('gestao.')->group(function () {
     Route::redirect('/', '/gestao/veiculos')->name('index');
@@ -37,3 +30,5 @@ Route::middleware(['auth', 'admin'])->prefix('gestao')->name('gestao.')->group(f
     Route::put('/categorias/{categoria}', [CategoriaController::class, 'update'])->name('categorias.update');
     Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy'])->name('categorias.destroy');
 });
+
+require __DIR__.'/auth.php';

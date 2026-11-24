@@ -20,6 +20,7 @@ class Veiculo extends Model
         'quilometragem',
         'descricao',
         'imagem_url',
+        'imagem_public_id',
         'vendido',
     ];
 

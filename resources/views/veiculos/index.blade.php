@@ -59,20 +59,29 @@
 
         <form class="filters" method="GET" action="{{ route('veiculos.index') }}">
             <input class="input search" type="search" name="pesquisa" value="{{ request('pesquisa') }}" placeholder="Marca, modelo ou descrição" aria-label="Pesquisar veículos">
+            <input type="hidden" name="ordenar" value="{{ $ordenacao }}">
             <select class="input" name="categoria" aria-label="Filtrar por categoria">
                 <option value="">Todas as categorias</option>
                 @foreach($categorias as $categoria)
                     <option value="{{ $categoria->id }}" @selected(request('categoria') == $categoria->id)>{{ $categoria->nome }}</option>
                 @endforeach
             </select>
-            <select class="input" name="ordenar" aria-label="Ordenar anúncios">
-                <option value="recentes" @selected($ordenacao === 'recentes')>Mais recentes</option>
-                <option value="preco_asc" @selected($ordenacao === 'preco_asc')>Preço crescente</option>
-                <option value="preco_desc" @selected($ordenacao === 'preco_desc')>Preço decrescente</option>
-                <option value="ano_desc" @selected($ordenacao === 'ano_desc')>Ano mais recente</option>
-                <option value="ano_asc" @selected($ordenacao === 'ano_asc')>Ano mais antigo</option>
-            </select>
             <button class="button button-dark" type="submit">Pesquisar <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <form class="sort-controls" method="GET" action="{{ route('veiculos.index') }}" aria-label="Ordenar veículos">
+            @if(request('pesquisa'))
+                <input type="hidden" name="pesquisa" value="{{ request('pesquisa') }}">
+            @endif
+            @if(request('categoria'))
+                <input type="hidden" name="categoria" value="{{ request('categoria') }}">
+            @endif
+            <span class="sort-label">Ordenar por:</span>
+            <button class="button button-sort {{ $ordenacao === 'recentes' ? 'is-active' : '' }}" type="submit" name="ordenar" value="recentes" aria-pressed="{{ $ordenacao === 'recentes' ? 'true' : 'false' }}">Mais recentes</button>
+            <button class="button button-sort {{ $ordenacao === 'preco_asc' ? 'is-active' : '' }}" type="submit" name="ordenar" value="preco_asc" aria-pressed="{{ $ordenacao === 'preco_asc' ? 'true' : 'false' }}">Preço ascendente ↑</button>
+            <button class="button button-sort {{ $ordenacao === 'preco_desc' ? 'is-active' : '' }}" type="submit" name="ordenar" value="preco_desc" aria-pressed="{{ $ordenacao === 'preco_desc' ? 'true' : 'false' }}">Preço descendente ↓</button>
+            <button class="button button-sort {{ $ordenacao === 'ano_desc' ? 'is-active' : '' }}" type="submit" name="ordenar" value="ano_desc" aria-pressed="{{ $ordenacao === 'ano_desc' ? 'true' : 'false' }}">Ano descendente ↓</button>
+            <button class="button button-sort {{ $ordenacao === 'ano_asc' ? 'is-active' : '' }}" type="submit" name="ordenar" value="ano_asc" aria-pressed="{{ $ordenacao === 'ano_asc' ? 'true' : 'false' }}">Ano ascendente ↑</button>
         </form>
 
         @if($veiculos->count())

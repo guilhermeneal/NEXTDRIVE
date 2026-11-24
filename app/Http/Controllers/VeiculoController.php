@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Categoria;
 use App\Models\Veiculo;
+use App\Services\CloudinaryImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -65,9 +66,18 @@ class VeiculoController extends Controller
         return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, CloudinaryImageService $cloudinary): RedirectResponse
     {
         $dados = $this->validarVeiculo($request);
+
+        if ($request->hasFile('imagem')) {
+            try {
+                $dados = [...$dados, ...$cloudinary->upload($request->file('imagem'), 'nextdrive/veiculos')];
+            } catch (\RuntimeException $exception) {
+                return back()->withErrors(['imagem' => $exception->getMessage()])->withInput();
+            }
+        }
+
         $dados['vendido'] = $request->boolean('vendido');
         $veiculo = Veiculo::create($dados);
 
@@ -82,20 +92,38 @@ class VeiculoController extends Controller
         return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
     }
 
-    public function update(Request $request, Veiculo $veiculo): RedirectResponse
+    public function update(Request $request, Veiculo $veiculo, CloudinaryImageService $cloudinary): RedirectResponse
     {
         $dados = $this->validarVeiculo($request);
+
+        if ($request->hasFile('imagem')) {
+            try {
+                $novaImagem = $cloudinary->upload($request->file('imagem'), 'nextdrive/veiculos');
+            } catch (\RuntimeException $exception) {
+                return back()->withErrors(['imagem' => $exception->getMessage()])->withInput();
+            }
+
+            $imagemAnterior = $veiculo->imagem_public_id;
+            $dados = [...$dados, ...$novaImagem];
+        }
+
         $dados['vendido'] = $request->boolean('vendido');
         $veiculo->update($dados);
+
+        if (isset($imagemAnterior)) {
+            $cloudinary->delete($imagemAnterior);
+        }
 
         return redirect()->route('gestao.veiculos.index')
             ->with('status', "O anúncio {$veiculo->marca} {$veiculo->modelo} foi atualizado.");
     }
 
-    public function destroy(Veiculo $veiculo): RedirectResponse
+    public function destroy(Veiculo $veiculo, CloudinaryImageService $cloudinary): RedirectResponse
     {
         $nome = "{$veiculo->marca} {$veiculo->modelo}";
+        $imagem = $veiculo->imagem_public_id;
         $veiculo->delete();
+        $cloudinary->delete($imagem);
 
         return redirect()->route('gestao.veiculos.index')
             ->with('status', "O anúncio {$nome} foi eliminado.");
@@ -113,7 +141,7 @@ class VeiculoController extends Controller
             'preco' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
             'quilometragem' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'descricao' => ['required', 'string', 'min:20', 'max:5000'],
-            'imagem_url' => ['nullable', 'url', 'max:2048'],
+            'imagem' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'vendido' => ['sometimes', 'boolean'],
         ], [
             'categoria_id.required' => 'Selecione uma categoria.',
@@ -133,7 +161,9 @@ class VeiculoController extends Controller
             'quilometragem.min' => 'A quilometragem não pode ser negativa.',
             'descricao.required' => 'Escreva uma descrição do veículo.',
             'descricao.min' => 'A descrição deve ter pelo menos 20 caracteres.',
-            'imagem_url.url' => 'Indique um endereço web válido para a imagem.',
+            'imagem.image' => 'O ficheiro selecionado tem de ser uma imagem.',
+            'imagem.mimes' => 'A imagem deve estar no formato JPG, PNG ou WebP.',
+            'imagem.max' => 'A imagem não pode ultrapassar 5 MB.',
         ]);
     }
 }

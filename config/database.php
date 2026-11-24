@@ -5,6 +5,9 @@ use Illuminate\Support\Str;
 $mysqlSslCaAttribute = extension_loaded('pdo_mysql')
     ? (defined('Pdo\\Mysql::ATTR_SSL_CA') ? Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA)
     : null;
+$mysqlSslVerifyAttribute = extension_loaded('pdo_mysql')
+    ? (defined('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT)
+    : null;
 
 return [
     'default' => env('DB_CONNECTION', 'mysql'),
@@ -24,7 +27,10 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([$mysqlSslCaAttribute => env('MYSQL_ATTR_SSL_CA')]) : [],
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                $mysqlSslCaAttribute => env('MYSQL_ATTR_SSL_CA'),
+                $mysqlSslVerifyAttribute => env('MYSQL_ATTR_SSL_CA') ? true : null,
+            ], static fn ($option) => $option !== null && $option !== '') : [],
         ],
     ],
     'migrations' => ['table' => 'migrations', 'update_date_on_publish' => true],

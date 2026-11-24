@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categoria;
+use App\Services\CloudinaryImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -36,9 +37,19 @@ class CategoriaController extends Controller
         return view('gestao.categorias.form', ['categoria' => new Categoria]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, CloudinaryImageService $cloudinary): RedirectResponse
     {
-        $categoria = Categoria::create($this->validarCategoria($request));
+        $dados = $this->validarCategoria($request);
+
+        if ($request->hasFile('imagem')) {
+            try {
+                $dados = [...$dados, ...$cloudinary->upload($request->file('imagem'), 'nextdrive/categorias')];
+            } catch (\RuntimeException $exception) {
+                return back()->withErrors(['imagem' => $exception->getMessage()])->withInput();
+            }
+        }
+
+        $categoria = Categoria::create($dados);
 
         return redirect()->route('gestao.categorias.index')
             ->with('status', "A categoria {$categoria->nome} foi criada.");
@@ -49,15 +60,32 @@ class CategoriaController extends Controller
         return view('gestao.categorias.form', compact('categoria'));
     }
 
-    public function update(Request $request, Categoria $categoria): RedirectResponse
+    public function update(Request $request, Categoria $categoria, CloudinaryImageService $cloudinary): RedirectResponse
     {
-        $categoria->update($this->validarCategoria($request, $categoria));
+        $dados = $this->validarCategoria($request, $categoria);
+
+        if ($request->hasFile('imagem')) {
+            try {
+                $novaImagem = $cloudinary->upload($request->file('imagem'), 'nextdrive/categorias');
+            } catch (\RuntimeException $exception) {
+                return back()->withErrors(['imagem' => $exception->getMessage()])->withInput();
+            }
+
+            $imagemAnterior = $categoria->imagem_public_id;
+            $dados = [...$dados, ...$novaImagem];
+        }
+
+        $categoria->update($dados);
+
+        if (isset($imagemAnterior)) {
+            $cloudinary->delete($imagemAnterior);
+        }
 
         return redirect()->route('gestao.categorias.index')
             ->with('status', "A categoria {$categoria->nome} foi atualizada.");
     }
 
-    public function destroy(Categoria $categoria): RedirectResponse
+    public function destroy(Categoria $categoria, CloudinaryImageService $cloudinary): RedirectResponse
     {
         if ($categoria->veiculos()->exists()) {
             return redirect()->route('gestao.categorias.index')
@@ -65,7 +93,9 @@ class CategoriaController extends Controller
         }
 
         $nome = $categoria->nome;
+        $imagem = $categoria->imagem_public_id;
         $categoria->delete();
+        $cloudinary->delete($imagem);
 
         return redirect()->route('gestao.categorias.index')
             ->with('status', "A categoria {$nome} foi eliminada.");
@@ -76,12 +106,16 @@ class CategoriaController extends Controller
         return $request->validate([
             'nome' => ['required', 'string', 'min:2', 'max:80', Rule::unique('categorias', 'nome')->ignore($categoria)],
             'descricao' => ['nullable', 'string', 'max:1000'],
+            'imagem' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'nome.required' => 'Indique o nome da categoria.',
             'nome.min' => 'O nome deve ter pelo menos 2 caracteres.',
             'nome.max' => 'O nome não pode ultrapassar 80 caracteres.',
             'nome.unique' => 'Já existe uma categoria com esse nome.',
-            'descricao.max' => 'A descrição não pode ultrapassar 1000 caracteres.',
+            'descricao.max' => 'A descricao nao pode ultrapassar 1000 caracteres.',
+            'imagem.image' => 'O ficheiro selecionado tem de ser uma imagem.',
+            'imagem.mimes' => 'A imagem deve estar no formato JPG, PNG ou WebP.',
+            'imagem.max' => 'A imagem não pode ultrapassar 5 MB.',
         ]);
     }
 }

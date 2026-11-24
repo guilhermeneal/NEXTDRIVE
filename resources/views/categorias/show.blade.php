@@ -28,6 +28,10 @@
         @endif
     </section>
 
+    @if($categoria->imagem_url)
+        <img class="category-cover" src="{{ $categoria->imagem_url }}" alt="{{ $categoria->nome }}" loading="lazy">
+    @endif
+
     @if($categoria->veiculos->count())
         <section class="grid" aria-label="Veículos nesta categoria">
             @foreach($categoria->veiculos as $veiculo)

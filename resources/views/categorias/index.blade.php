@@ -12,6 +12,9 @@
     <section class="grid" aria-label="Categorias de veículos">
         @forelse($categorias as $categoria)
             <article class="card category-card">
+                @if($categoria->imagem_url)
+                    <div class="card-media"><img src="{{ $categoria->imagem_url }}" alt="{{ $categoria->nome }}" loading="lazy"></div>
+                @endif
                 <div>
                     <span class="badge">{{ $categoria->veiculos_count }} {{ $categoria->veiculos_count === 1 ? 'anúncio' : 'anúncios' }}</span>
                     <h2><a href="{{ route('categorias.show', $categoria) }}">{{ $categoria->nome }}</a></h2>

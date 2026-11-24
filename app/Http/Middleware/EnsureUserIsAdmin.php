@@ -10,7 +10,7 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->is_admin, 403, 'Esta área está reservada aos administradores.');
+        abort_unless($request->user()?->isAdmin(), 403, 'Esta área está reservada aos administradores.');
 
         return $next($request);
     }

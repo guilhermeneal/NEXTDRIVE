@@ -14,11 +14,19 @@
 
     @include('partials.feedback')
 
-    <form class="management-form" method="POST" action="{{ $aEditar ? route('gestao.categorias.update', $categoria) : route('gestao.categorias.store') }}">
+    <form class="management-form" method="POST" enctype="multipart/form-data" action="{{ $aEditar ? route('gestao.categorias.update', $categoria) : route('gestao.categorias.store') }}">
         @csrf
         @if($aEditar) @method('PUT') @endif
 
         <div class="form-grid">
+            <label class="form-field form-wide">Imagem da categoria
+                <input class="input" type="file" name="imagem" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG ou WebP. Tamanho máximo: 5 MB.</small>
+                @if($categoria->imagem_url)
+                    <img class="upload-preview" src="{{ $categoria->imagem_url }}" alt="Imagem atual da categoria">
+                    <small>Escolha outra imagem apenas se quiser substituir a atual.</small>
+                @endif
+            </label>
             <label class="form-field form-wide">Nome *
                 <input class="input" type="text" name="nome" value="{{ old('nome', $categoria->nome) }}" maxlength="80" minlength="2" required>
             </label>
