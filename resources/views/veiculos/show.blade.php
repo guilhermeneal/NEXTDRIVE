@@ -38,7 +38,7 @@
             <div class="detail-heading">
                 <span class="badge">{{ $veiculo->categoria->nome }}</span>
                 <span class="detail-status {{ $veiculo->vendido ? 'is-sold' : '' }}">
-                    <span aria-hidden="true"></span>{{ $veiculo->vendido ? 'Vendido' : 'Disponível' }}
+                    <span aria-hidden="true"></span>{{ $veiculo->vendido ? 'Indisponível' : 'Disponível' }}
                 </span>
             </div>
 

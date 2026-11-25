@@ -25,7 +25,6 @@ class VeiculoController extends Controller
 
         $veiculos = Veiculo::query()
             ->with('categoria')
-            ->disponivel()
             ->when($request->filled('pesquisa'), function ($query) use ($request) {
                 $termo = trim((string) $request->query('pesquisa'));
                 $query->where(function ($subquery) use ($termo) {

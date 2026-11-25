@@ -36,7 +36,7 @@
                 <span class="eyebrow">Inventário</span>
                 <h2>Encontre o seu próximo veículo</h2>
             </div>
-            <span class="results-count">{{ $veiculos->total() }} {{ $veiculos->total() === 1 ? 'anúncio disponível' : 'anúncios disponíveis' }}</span>
+            <span class="results-count">{{ $veiculos->total() }} {{ $veiculos->total() === 1 ? 'veículo no inventário' : 'veículos no inventário' }}</span>
         </div>
 
         @auth
@@ -78,7 +78,7 @@
         @if($veiculos->count())
             <section class="grid" aria-label="Lista de veículos">
                 @foreach($veiculos as $veiculo)
-                    <article class="card">
+                    <article class="card {{ $veiculo->vendido ? 'is-unavailable' : '' }}">
                         <a class="card-link" href="{{ route('veiculos.show', $veiculo) }}">
                             <div class="card-media">
                                 @if($veiculo->imagem_url)
@@ -87,6 +87,9 @@
                                     <img src="{{ asset('images/vehicle-placeholder.svg') }}" alt="Imagem não disponível" loading="lazy">
                                 @endif
                                 <span class="badge">{{ $veiculo->categoria->nome }}</span>
+                                @if($veiculo->vendido)
+                                    <span class="badge badge-unavailable">Indisponível</span>
+                                @endif
                             </div>
                             <div class="card-body">
                                 <h3 class="card-title">{{ $veiculo->marca }} {{ $veiculo->modelo }}</h3>

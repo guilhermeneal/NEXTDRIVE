@@ -119,6 +119,8 @@
         .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
         .card:hover .card-media img { transform: scale(1.035); }
         .card-media .badge { position: absolute; top: 13px; left: 13px; }
+        .card-media .badge-unavailable { right: 13px; left: auto; color: #fff3f3; background: #70262d; }
+        .card.is-unavailable .card-media img { filter: grayscale(.72); }
         .card-body { padding: 18px; }
         .vehicle-actions { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .vehicle-actions .button { min-height: 42px; padding: 0 12px; font-size: .84rem; }
@@ -256,6 +258,47 @@
         .management-row > div:first-child span { color: var(--muted); font-size: .83rem; }
         .request-status-form { display: flex; align-items: end; gap: 10px; min-width: min(100%, 330px); }
         .request-status-form .form-field { flex: 1; }
+        .request-summary { margin: 24px 0 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .request-stat { min-width: 0; padding: 18px 20px; display: grid; gap: 7px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #211b1c, #191516); }
+        .request-stat > span { color: #d3c5c7; font-size: .76rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+        .request-stat strong { color: var(--ink); font-size: 1.8rem; line-height: 1; letter-spacing: -.05em; }
+        .request-stat small { color: var(--muted); font-size: .76rem; }
+        .request-stat.is-highlighted { border-color: rgba(240,68,82,.4); background: radial-gradient(circle at 100% 0, rgba(240,68,82,.18), transparent 55%), #211719; }
+        .request-stat.is-highlighted strong { color: #ff707b; }
+        .request-page-intro { padding-bottom: 4px; }
+        .request-page-intro h1 { margin-top: 12px; }
+        .request-list-heading { margin: 0 0 14px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+        .request-list-heading h2 { margin: 0 0 5px; font-size: 1.25rem; letter-spacing: -.035em; }
+        .request-list-heading p { margin: 0; color: var(--muted); font-size: .84rem; }
+        .request-list { display: grid; gap: 13px; }
+        .request-card { min-width: 0; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 24px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(125deg, #1d191a, #191516); transition: border-color .18s ease, transform .18s ease; }
+        .request-card:hover { border-color: #514144; transform: translateY(-1px); }
+        .request-card-main { min-width: 0; }
+        .request-card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+        .request-card-title h3 { margin: 0 5px 0 0; font-size: 1.08rem; letter-spacing: -.025em; }
+        .request-type, .request-state { padding: 5px 9px; border-radius: 999px; font-size: .69rem; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; }
+        .request-type.is-purchase { color: #ffdadd; background: #58232a; }
+        .request-type.is-reservation { color: #f8dfb6; background: #48351f; }
+        .request-state { color: #d8d0d0; background: #342d2e; }
+        .request-state.is-pendente { color: #ffe0a5; background: #49391f; }
+        .request-state.is-contactado { color: #b9e3ff; background: #1e3948; }
+        .request-state.is-concluido { color: #b7efc2; background: #1c3b27; }
+        .request-state.is-recusado { color: #ffc1c4; background: #4b252a; }
+        .request-card-meta { margin-top: 17px; display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(90px, .65fr) minmax(110px, .75fr); gap: 18px; }
+        .request-card-meta > div { min-width: 0; display: grid; align-content: start; gap: 4px; }
+        .request-card-meta > div > span { color: #938789; font-size: .68rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+        .request-card-meta strong, .request-card-meta a { overflow-wrap: anywhere; color: #f0e8e9; font-size: .83rem; font-weight: 650; }
+        .request-card-meta a { color: #f08b91; font-weight: 500; }
+        .request-card-meta small { color: var(--muted); font-size: .75rem; }
+        .request-vehicle-link { margin-top: 16px; display: inline-flex; align-items: center; gap: 7px; color: #ff7780; font-size: .78rem; font-weight: 750; }
+        .request-vehicle-link:hover { color: #fff; }
+        .request-vehicle-link.is-removed { color: var(--muted); }
+        .request-status-form { min-width: 0; display: grid; align-items: end; gap: 10px; }
+        .request-status-form .form-field { flex: initial; }
+        .request-status-form .input { min-height: 44px; }
+        .request-status-form .button { width: 100%; }
+        .request-status-help { color: #9f9294; font-size: .7rem; line-height: 1.4; }
+        .request-empty { margin-top: 4px; }
         .account-empty { margin-top: 12px; }
         .status-pill { padding: 6px 9px; border-radius: 999px; color: #a11e2b; background: #f7e4e5; font-size: .74rem; font-weight: 750; }
         .status-pill.status-sold { color: #6f272c; background: #f6e8e9; }
@@ -286,6 +329,9 @@
             .detail { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); }
             .detail-media, .detail-media img { min-height: 460px; }
             .detail-content { padding: 30px; }
+            .request-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .request-card { grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; }
+            .request-card-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 640px) {
             .detail-toolbar + .spotlight { grid-template-columns: 1fr; }
@@ -344,6 +390,13 @@
             .form-grid { grid-template-columns: 1fr; }
             .form-wide { grid-column: auto; }
             .footer-inner { min-height: 76px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 5px; padding: 15px 0; }
+            .request-summary { gap: 8px; margin: 18px 0 28px; }
+            .request-stat { padding: 14px; }
+            .request-stat strong { font-size: 1.5rem; }
+            .request-list-heading { align-items: flex-start; flex-direction: column; }
+            .request-card { padding: 16px; grid-template-columns: 1fr; gap: 18px; }
+            .request-card-meta { margin-top: 14px; gap: 12px; }
+            .request-card-title h3 { width: 100%; }
         }
     </style>
 </head>

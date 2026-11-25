@@ -17,7 +17,14 @@ class GestaoPedidoVeiculoController extends Controller
             ->latest()
             ->paginate(15);
 
-        return view('gestao.pedidos.index', compact('pedidos'));
+        $resumo = [
+            'total' => PedidoVeiculo::query()->count(),
+            'pendentes' => PedidoVeiculo::query()->where('estado', 'pendente')->count(),
+            'compras' => PedidoVeiculo::query()->where('tipo', 'comprar')->count(),
+            'reservas' => PedidoVeiculo::query()->where('tipo', 'reservar')->count(),
+        ];
+
+        return view('gestao.pedidos.index', compact('pedidos', 'resumo'));
     }
 
     public function update(Request $request, PedidoVeiculo $pedido): RedirectResponse

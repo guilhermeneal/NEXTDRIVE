@@ -37,13 +37,17 @@
     @if($categoria->veiculos->count())
         <section class="grid" aria-label="Veículos nesta categoria">
             @foreach($categoria->veiculos as $veiculo)
-                <article class="card">
+                <article class="card {{ $veiculo->vendido ? 'is-unavailable' : '' }}">
                     <a class="card-link" href="{{ route('veiculos.show', $veiculo) }}">
                         <div class="card-media">
                             @if($veiculo->imagem_url)
                                 <img src="{{ $veiculo->imagem_url }}" alt="{{ $veiculo->marca }} {{ $veiculo->modelo }}" loading="lazy">
                             @else
                                 <img src="{{ asset('images/vehicle-placeholder.svg') }}" alt="Imagem não disponível" loading="lazy">
+                            @endif
+                            <span class="badge">{{ $categoria->nome }}</span>
+                            @if($veiculo->vendido)
+                                <span class="badge badge-unavailable">Indisponível</span>
                             @endif
                         </div>
                         <div class="card-body">

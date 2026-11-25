@@ -14,7 +14,7 @@ class CategoriaController extends Controller
 {
     public function index(): View
     {
-        $categorias = Categoria::query()->withCount(['veiculos' => fn ($query) => $query->disponivel()])->orderBy('nome')->get();
+        $categorias = Categoria::query()->withCount('veiculos')->orderBy('nome')->get();
         $destaque = Veiculo::destaqueAleatorio();
 
         return view('categorias.index', compact('categorias', 'destaque'));
@@ -22,7 +22,7 @@ class CategoriaController extends Controller
 
     public function show(Categoria $categoria): View
     {
-        $categoria->load(['veiculos' => fn ($query) => $query->disponivel()->latest()]);
+        $categoria->load(['veiculos' => fn ($query) => $query->latest()]);
         $destaque = Veiculo::destaqueAleatorio();
 
         return view('categorias.show', compact('categoria', 'destaque'));
