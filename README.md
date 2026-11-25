@@ -36,9 +36,11 @@ O Laravel Breeze está instalado como dependência de desenvolvimento. Os contro
 
 | Perfil | Permissões |
 | --- | --- |
-| Visitante | Consultar veículos, categorias e contactos; registar-se ou iniciar sessão. |
-| Utilizador | Todas as páginas públicas e a sua área `/conta`. |
-| Administrador | Todas as permissões de utilizador e gestão CRUD de veículos e categorias. |
+| Visitante | Consultar veículos, categorias e contactos; registar-se ou iniciar sessão. Precisa de iniciar sessão para pedir uma compra ou reserva. |
+| Utilizador | Todas as páginas públicas, pedidos de compra/reserva e respetivo acompanhamento na área `/conta`. |
+| Administrador | Gestão CRUD de veículos e categorias, consulta de mensagens e gestão dos pedidos. Não pode criar pedidos de compra ou reserva. |
+
+Os pedidos de compra e reserva ficam pendentes até a equipa os atualizar. Não processam pagamentos nem confirmam automaticamente uma reserva. Quando um administrador conclui um pedido de compra, o veículo passa a vendido.
 
 As rotas de gestão exigem a sessão `auth` e o middleware `admin`. A coluna `users.is_admin` define o perfil; uma conta só é promovida através do comando Artisan indicado acima.
 

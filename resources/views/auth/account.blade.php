@@ -56,7 +56,40 @@
                     <span class="shortcut-copy"><strong>Mensagens</strong><small>Consultar mensagens de contacto</small></span>
                     <span class="shortcut-arrow" aria-hidden="true">&#8599;</span>
                 </a>
+                <a class="account-shortcut" href="{{ route('gestao.pedidos.index') }}">
+                    <span class="shortcut-icon" aria-hidden="true">&#8599;</span>
+                    <span class="shortcut-copy"><strong>Pedidos de veículos</strong><small>Rever compras e reservas solicitadas</small></span>
+                    <span class="shortcut-arrow" aria-hidden="true">&#8599;</span>
+                </a>
             </div>
+        @else
+            <div class="account-section-heading">
+                <div>
+                    <span class="eyebrow">Acompanhamento</span>
+                    <h2>Os meus pedidos</h2>
+                </div>
+                <p>Consulta o estado dos teus pedidos de compra e reserva.</p>
+            </div>
+
+            @if($pedidos->count())
+                <div class="management-list account-request-list">
+                    @foreach($pedidos as $pedido)
+                        <article class="management-row">
+                            <div>
+                                <strong>{{ $pedido->veiculo_nome }}</strong>
+                                <span>{{ $pedido->tipo === 'comprar' ? 'Pedido de compra' : 'Pedido de reserva' }} · {{ ucfirst($pedido->estado) }}</span>
+                                <span>{{ $pedido->created_at->format('d/m/Y H:i') }}</span>
+                            </div>
+                            @if($pedido->veiculo)
+                                <a class="button button-quiet-dark" href="{{ route('veiculos.show', $pedido->veiculo) }}">Ver veículo</a>
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+                <div class="pagination">{{ $pedidos->links('pagination.nextdrive') }}</div>
+            @else
+                <div class="empty account-empty"><strong>Ainda não tens pedidos.</strong><p>Quando pedires uma compra ou reserva, poderás acompanhar aqui o respetivo estado.</p><a class="button button-dark" href="{{ route('veiculos.index') }}">Explorar veículos</a></div>
+            @endif
         @endif
 
         <div class="account-footer">

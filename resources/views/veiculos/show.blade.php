@@ -68,10 +68,14 @@
                 </section>
             @endif
 
-            <a class="button button-primary detail-contact" href="{{ route('contactos.index') }}">
-                Falar sobre este veículo <span aria-hidden="true">↗</span>
-            </a>
-            <p class="detail-contact-note">A equipa NextDrive está disponível para ajudar.</p>
+            @include('partials.vehicle-actions', ['veiculo' => $veiculo])
+            @if($veiculo->vendido)
+                <p class="detail-contact-note">Este veículo já foi vendido.</p>
+            @elseif(auth()->check() && auth()->user()->isAdmin())
+                <p class="detail-contact-note">Os administradores gerem o inventário e não podem comprar ou reservar veículos.</p>
+            @else
+                <p class="detail-contact-note">O pedido fica associado à tua conta e pode ser acompanhado na área pessoal.</p>
+            @endif
         </div>
     </article>
 @endsection

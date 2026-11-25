@@ -243,6 +243,9 @@
         .management-row > div:first-child { display: grid; gap: 5px; }
         .management-row > div:first-child strong { font-size: .98rem; }
         .management-row > div:first-child span { color: var(--muted); font-size: .83rem; }
+        .request-status-form { display: flex; align-items: end; gap: 10px; min-width: min(100%, 330px); }
+        .request-status-form .form-field { flex: 1; }
+        .account-empty { margin-top: 12px; }
         .status-pill { padding: 6px 9px; border-radius: 999px; color: #a11e2b; background: #f7e4e5; font-size: .74rem; font-weight: 750; }
         .status-pill.status-sold { color: #6f272c; background: #f6e8e9; }
         .management-form { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 19px; background: var(--surface); box-shadow: 0 8px 28px rgba(35,12,14,.045); }
@@ -311,6 +314,7 @@
             .detail-specs { gap: 8px; }
             .detail-spec { padding: 13px 12px; }
             .management-row { align-items: flex-start; flex-direction: column; }
+            .request-status-form { width: 100%; min-width: 0; align-items: stretch; flex-direction: column; }
             .management-actions.compact { justify-content: flex-start; }
             .account-page { margin: 0 auto 20px; }
             .account-panel { border-radius: 20px; }

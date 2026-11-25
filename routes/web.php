@@ -3,6 +3,8 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\GestaoPedidoVeiculoController;
+use App\Http\Controllers\PedidoVeiculoController;
 use App\Http\Controllers\VeiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +16,10 @@ Route::get('/contactos', [ContactoController::class, 'index'])->name('contactos.
 Route::post('/contactos', [ContactoController::class, 'store'])->middleware('throttle:5,1')->name('contactos.store');
 
 Route::get('/conta', [AccountController::class, 'show'])->middleware('auth')->name('conta');
+Route::middleware('auth')->group(function () {
+    Route::get('/veiculos/{veiculo}/pedido', [PedidoVeiculoController::class, 'create'])->name('pedidos.create');
+    Route::post('/veiculos/{veiculo}/pedido', [PedidoVeiculoController::class, 'store'])->middleware('throttle:5,1')->name('pedidos.store');
+});
 
 Route::middleware(['auth', 'admin'])->prefix('gestao')->name('gestao.')->group(function () {
     Route::redirect('/', '/gestao/veiculos')->name('index');
@@ -33,6 +39,8 @@ Route::middleware(['auth', 'admin'])->prefix('gestao')->name('gestao.')->group(f
     Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy'])->name('categorias.destroy');
 
     Route::get('/contactos', [ContactoController::class, 'adminIndex'])->name('contactos.index');
+    Route::get('/pedidos', [GestaoPedidoVeiculoController::class, 'index'])->name('pedidos.index');
+    Route::patch('/pedidos/{pedido}', [GestaoPedidoVeiculoController::class, 'update'])->name('pedidos.update');
 });
 
 require __DIR__.'/auth.php';

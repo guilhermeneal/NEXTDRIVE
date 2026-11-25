@@ -9,6 +9,11 @@ class AccountController extends Controller
 {
     public function show(Request $request): View
     {
-        return view('auth.account', ['user' => $request->user()]);
+        $user = $request->user();
+        $pedidos = $user->isAdmin()
+            ? collect()
+            : $user->pedidosVeiculos()->with('veiculo')->latest()->paginate(10);
+
+        return view('auth.account', compact('user', 'pedidos'));
     }
 }
