@@ -9,6 +9,7 @@
 .env
 .env.backup
 .env.production
+.env.render
 .phpunit.result.cache
 auth.json
 npm-debug.log
