@@ -136,6 +136,19 @@
         .pagination-page.is-current { border-color: var(--lime); color: #1b1112; background: var(--lime); }
         .pagination-control.is-disabled { color: #75696b; background: #191516; cursor: not-allowed; }
         .pagination-ellipsis { min-width: 22px; color: var(--muted); text-align: center; }
+        .contact-layout { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); align-items: start; gap: 22px; }
+        .contact-info { padding: 28px; border: 1px solid var(--line); border-radius: 19px; background: radial-gradient(circle at 100% 0, rgba(240,68,82,.14), transparent 42%), var(--surface); }
+        .contact-info h2 { margin: 16px 0 10px; font-size: 1.55rem; letter-spacing: -.04em; }
+        .contact-info p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+        .contact-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .8rem !important; }
+        .contact-form { min-width: 0; }
+        .contact-message { padding: 20px; border-bottom: 1px solid var(--line); }
+        .contact-message:last-child { border-bottom: 0; }
+        .contact-message-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+        .contact-message-heading h2 { margin: 0 0 6px; font-size: 1.05rem; }
+        .contact-message-heading p, .contact-message time { margin: 0; color: var(--muted); font-size: .82rem; }
+        .contact-message time { white-space: nowrap; }
+        .contact-message-body { margin: 16px 0 0; color: var(--ink); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 
         .detail-back { margin: 0 0 18px; color: #6e5a5b; font-size: .88rem; font-weight: 650; }
         .detail-back:hover { color: #a11e2b; }
@@ -251,6 +264,9 @@
             .button-sort { flex: 1 1 calc(50% - 9px); padding: 0 10px; }
             .pagination-nav { align-items: flex-start; flex-direction: column; }
             .pagination-links { justify-content: flex-start; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .contact-info { padding: 22px; }
+            .contact-message-heading { flex-direction: column; gap: 8px; }
             .grid { grid-template-columns: 1fr; gap: 15px; }
             .card-media { aspect-ratio: 1.75; }
             .detail { grid-template-columns: 1fr; border-radius: 20px; }

@@ -51,6 +51,11 @@
                     <span class="shortcut-copy"><strong>Categorias</strong><small>Organizar tipos de veículos</small></span>
                     <span class="shortcut-arrow" aria-hidden="true">&#8599;</span>
                 </a>
+                <a class="account-shortcut" href="{{ route('gestao.contactos.index') }}">
+                    <span class="shortcut-icon" aria-hidden="true">✉</span>
+                    <span class="shortcut-copy"><strong>Mensagens</strong><small>Consultar mensagens de contacto</small></span>
+                    <span class="shortcut-arrow" aria-hidden="true">&#8599;</span>
+                </a>
             </div>
         @endif
 
