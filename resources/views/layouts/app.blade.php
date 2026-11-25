@@ -122,6 +122,17 @@
         .card-body { padding: 18px; }
         .vehicle-actions { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .vehicle-actions .button { min-height: 42px; padding: 0 12px; font-size: .84rem; }
+        .vehicle-actions .button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+        .vehicle-actions-note { margin: -10px 18px 18px; color: var(--muted); font-size: .72rem; line-height: 1.4; }
+        .vehicle-actions-note.is-sold-note { margin: 0; color: #f08b91; }
+        .detail-content .vehicle-actions { margin-top: 12px; padding: 0; }
+        .detail-content .vehicle-actions .button { min-height: 48px; font-size: .95rem; }
+        .detail-content .vehicle-actions-note { margin: 7px 0 0; }
+        .detail-toolbar + .spotlight { grid-template-columns: 190px minmax(0, 1fr) auto; }
+        .detail-toolbar + .spotlight .spotlight-media,
+        .detail-toolbar + .spotlight .spotlight-media img { min-height: 150px; max-height: 150px; }
+        .detail-toolbar + .spotlight .spotlight-copy { padding: 18px 22px; }
+        .detail-toolbar + .spotlight > .price { padding-right: 22px; font-size: 1.25rem; }
         .button-quiet-dark { color: var(--ink); border-color: #514144; background: #292223; }
         .button-quiet-dark:hover { background: #382d2f; }
         .card-title { margin: 0 0 8px; font-size: 1.13rem; letter-spacing: -.035em; }
@@ -277,6 +288,11 @@
             .detail-content { padding: 30px; }
         }
         @media (max-width: 640px) {
+            .detail-toolbar + .spotlight { grid-template-columns: 1fr; }
+            .detail-toolbar + .spotlight .spotlight-media,
+            .detail-toolbar + .spotlight .spotlight-media img { min-height: 180px; max-height: 180px; }
+            .detail-toolbar + .spotlight .spotlight-copy { padding: 18px 20px 8px; }
+            .detail-toolbar + .spotlight > .price { justify-self: start; padding: 8px 20px 18px; }
             .nav, .container, .footer-inner { width: min(100% - 32px, 1180px); }
             .nav { min-height: 68px; gap: 12px; }
             .brand { font-size: 1.03rem; }

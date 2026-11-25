@@ -50,6 +50,8 @@
                 <p class="price">{{ number_format((float) $veiculo->preco, 2, ',', '.') }} €</p>
             </div>
 
+            @include('partials.vehicle-actions', ['veiculo' => $veiculo])
+
             <div class="detail-specs" aria-label="Características do veículo">
                 <div class="detail-spec">
                     <span class="detail-label">Ano</span>
@@ -68,12 +70,7 @@
                 </section>
             @endif
 
-            @include('partials.vehicle-actions', ['veiculo' => $veiculo])
-            @if($veiculo->vendido)
-                <p class="detail-contact-note">Este veículo já foi vendido.</p>
-            @elseif(auth()->check() && auth()->user()->isAdmin())
-                <p class="detail-contact-note">Os administradores gerem o inventário e não podem comprar ou reservar veículos.</p>
-            @else
+            @if(!$veiculo->vendido && !(auth()->check() && auth()->user()->isAdmin()))
                 <p class="detail-contact-note">O pedido fica associado à tua conta e pode ser acompanhado na área pessoal.</p>
             @endif
         </div>
