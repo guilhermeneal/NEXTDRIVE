@@ -10,6 +10,7 @@
 .env.backup
 .env.production
 .env.render
+credenciais-admin.local.txt
 .phpunit.result.cache
 auth.json
 npm-debug.log

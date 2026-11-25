@@ -20,11 +20,10 @@ O serviço usa Docker, PHP-FPM e Nginx. A base de dados continua no Aiven e as i
 2. O Render lê o `render.yaml` e configura um serviço web Docker na região de Frankfurt.
 3. No serviço, abre **Environment** e preenche os valores marcados como não sincronizados:
    - `APP_KEY`: chave de produção gerada acima.
-   - `APP_URL`: URL HTTPS que o Render atribuir ao serviço, por exemplo `https://nextdrive.onrender.com`.
    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: dados do serviço MySQL no Aiven.
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: dados do ambiente Cloudinary, incluindo a secret nova.
 
-Não importes o `.env` local para o Render; contém `APP_URL` e caminho de certificado específicos do Laragon.
+Não importes o `.env` local para o Render; contém configurações específicas do Laragon. Em produção, a aplicação usa o domínio fornecido pelo Render em `RENDER_EXTERNAL_URL` e remove qualquer caminho acidental da URL base.
 
 ## 3. Certificado TLS do Aiven
 
