@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categoria;
+use App\Models\Veiculo;
 use App\Services\CloudinaryImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,15 +15,17 @@ class CategoriaController extends Controller
     public function index(): View
     {
         $categorias = Categoria::query()->withCount(['veiculos' => fn ($query) => $query->disponivel()])->orderBy('nome')->get();
+        $destaque = Veiculo::destaqueAleatorio();
 
-        return view('categorias.index', compact('categorias'));
+        return view('categorias.index', compact('categorias', 'destaque'));
     }
 
     public function show(Categoria $categoria): View
     {
         $categoria->load(['veiculos' => fn ($query) => $query->disponivel()->latest()]);
+        $destaque = Veiculo::destaqueAleatorio();
 
-        return view('categorias.show', compact('categoria'));
+        return view('categorias.show', compact('categoria', 'destaque'));
     }
 
     public function adminIndex(): View

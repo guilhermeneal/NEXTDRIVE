@@ -28,16 +28,7 @@
         </div>
     </section>
 
-    @if($destaque)
-        <a class="spotlight" href="{{ route('veiculos.show', $destaque) }}">
-            <div>
-                <span class="badge">Destaque do momento</span>
-                <h2>{{ $destaque->marca }} {{ $destaque->modelo }}</h2>
-                <p class="muted">{{ $destaque->categoria->nome }} · {{ $destaque->ano }} · {{ number_format($destaque->quilometragem, 0, ',', '.') }} km</p>
-            </div>
-            <strong class="price">{{ number_format((float) $destaque->preco, 2, ',', '.') }} €</strong>
-        </a>
-    @endif
+    @include('partials.spotlight')
 
     <section class="catalog" id="inventario">
         <div class="section-heading">
@@ -106,6 +97,7 @@
                                 </div>
                             </div>
                         </a>
+                        @include('partials.vehicle-actions', ['veiculo' => $veiculo])
                     </article>
                 @endforeach
             </section>

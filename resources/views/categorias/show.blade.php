@@ -32,6 +32,8 @@
         <img class="category-cover" src="{{ $categoria->imagem_url }}" alt="{{ $categoria->nome }}" loading="lazy">
     @endif
 
+    @include('partials.spotlight')
+
     @if($categoria->veiculos->count())
         <section class="grid" aria-label="Veículos nesta categoria">
             @foreach($categoria->veiculos as $veiculo)
@@ -53,6 +55,7 @@
                             </div>
                         </div>
                     </a>
+                    @include('partials.vehicle-actions', ['veiculo' => $veiculo])
                 </article>
             @endforeach
         </section>

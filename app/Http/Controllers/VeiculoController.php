@@ -40,7 +40,7 @@ class VeiculoController extends Controller
             ->withQueryString();
 
         $categorias = Categoria::query()->orderBy('nome')->get();
-        $destaque = Veiculo::query()->disponivel()->with('categoria')->inRandomOrder()->first();
+        $destaque = Veiculo::destaqueAleatorio();
 
         return view('veiculos.index', compact('veiculos', 'categorias', 'destaque', 'ordenacao'));
     }
@@ -48,8 +48,9 @@ class VeiculoController extends Controller
     public function show(Veiculo $veiculo): View
     {
         $veiculo->load('categoria');
+        $destaque = Veiculo::destaqueAleatorio();
 
-        return view('veiculos.show', compact('veiculo'));
+        return view('veiculos.show', compact('veiculo', 'destaque'));
     }
 
     public function adminIndex(): View

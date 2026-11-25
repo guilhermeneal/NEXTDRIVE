@@ -9,6 +9,8 @@
         <p>Envia uma mensagem sobre um veículo, uma categoria ou qualquer questão relacionada com a NextDrive.</p>
     </section>
 
+    @include('partials.spotlight')
+
     @include('partials.feedback')
 
     <section class="contact-layout">
@@ -32,11 +34,11 @@
                 </label>
                 <label class="form-field form-wide">
                     Assunto
-                    <input class="input" type="text" name="assunto" value="{{ old('assunto') }}" maxlength="150" required>
+                    <input class="input" type="text" name="assunto" value="{{ old('assunto', request('assunto')) }}" maxlength="150" required>
                 </label>
                 <label class="form-field form-wide">
                     Mensagem
-                    <textarea class="input" name="mensagem" rows="6" maxlength="5000" required>{{ old('mensagem') }}</textarea>
+                    <textarea class="input" name="mensagem" rows="6" maxlength="5000" required>{{ old('mensagem', request('mensagem')) }}</textarea>
                     <small>Escreve pelo menos 10 caracteres.</small>
                 </label>
             </div>

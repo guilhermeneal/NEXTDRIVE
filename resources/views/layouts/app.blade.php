@@ -80,10 +80,15 @@
         .hero-note { position: absolute; right: 2px; bottom: 4px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; color: #e7dddd; background: rgba(25,12,13,.72); backdrop-filter: blur(12px); font-size: .72rem; letter-spacing: .04em; }
         .hero-note strong { display: block; margin-top: 3px; color: white; font-size: .92rem; letter-spacing: 0; }
 
-        .spotlight { margin: 28px 0 0; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid #ead8d9; border-radius: 20px; background: linear-gradient(120deg, #26191b, #1b1718); transition: transform .2s ease, box-shadow .2s ease; }
+        .spotlight { overflow: hidden; margin: 28px 0 0; display: grid; grid-template-columns: minmax(230px, .78fr) minmax(0, 1.55fr) auto; align-items: stretch; gap: 0; border: 1px solid #ead8d9; border-radius: 20px; background: linear-gradient(120deg, #26191b, #1b1718); transition: transform .2s ease, box-shadow .2s ease; }
         .spotlight:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .spotlight-media { min-height: 205px; overflow: hidden; background: #211b1c; }
+        .spotlight-media img { width: 100%; height: 100%; min-height: 205px; object-fit: cover; transition: transform .35s ease; }
+        .spotlight:hover .spotlight-media img { transform: scale(1.035); }
+        .spotlight-copy { padding: 24px 28px; align-self: center; }
         .spotlight h2 { margin: 11px 0 5px; font-size: 1.55rem; letter-spacing: -.04em; }
         .spotlight p { margin: 0; }
+        .spotlight > .price { align-self: center; padding: 20px 28px 20px 12px; font-size: 1.5rem; }
         .badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; color: #a11e2b; background: #f7e4e5; font-size: .72rem; font-weight: 800; letter-spacing: .015em; }
         .price { color: #9f1f2b; font-size: 1.45rem; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
 
@@ -115,6 +120,10 @@
         .card:hover .card-media img { transform: scale(1.035); }
         .card-media .badge { position: absolute; top: 13px; left: 13px; }
         .card-body { padding: 18px; }
+        .vehicle-actions { padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .vehicle-actions .button { min-height: 42px; padding: 0 12px; font-size: .84rem; }
+        .button-quiet-dark { color: var(--ink); border-color: #514144; background: #292223; }
+        .button-quiet-dark:hover { background: #382d2f; }
         .card-title { margin: 0 0 8px; font-size: 1.13rem; letter-spacing: -.035em; }
         .card-title a:hover { color: #b4222f; }
         .card-meta { margin: 0; color: var(--muted); font-size: .82rem; }
@@ -275,7 +284,10 @@
             .hero { min-height: auto; padding: 32px 25px; grid-template-columns: 1fr; border-radius: 21px; }
             .hero h1 { max-width: 500px; font-size: clamp(2.35rem, 11vw, 3.6rem); }
             .hero-art { display: none; }
-            .spotlight { padding: 20px; align-items: flex-start; flex-direction: column; }
+            .spotlight { grid-template-columns: 1fr; }
+            .spotlight-media, .spotlight-media img { min-height: 210px; max-height: 260px; }
+            .spotlight-copy { padding: 20px 20px 8px; }
+            .spotlight > .price { justify-self: start; padding: 10px 20px 20px; font-size: 1.3rem; }
             .catalog { padding-top: 42px; }
             .section-heading { align-items: flex-start; flex-direction: column; }
             .filters { grid-template-columns: 1fr; padding: 10px; }

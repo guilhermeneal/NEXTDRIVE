@@ -9,6 +9,8 @@
         <p>Explore as categorias da NextDrive e encontre o tipo de veículo que combina com os seus planos.</p>
     </section>
 
+    @include('partials.spotlight')
+
     <section class="grid" aria-label="Categorias de veículos">
         @forelse($categorias as $categoria)
             <article class="card category-card">

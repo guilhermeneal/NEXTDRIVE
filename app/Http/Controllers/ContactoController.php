@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\MensagemContacto;
+use App\Models\Veiculo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -11,7 +12,9 @@ class ContactoController extends Controller
 {
     public function index(): View
     {
-        return view('contactos.index');
+        $destaque = Veiculo::destaqueAleatorio();
+
+        return view('contactos.index', compact('destaque'));
     }
 
     public function store(Request $request): RedirectResponse

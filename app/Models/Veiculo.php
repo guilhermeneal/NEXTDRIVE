@@ -43,4 +43,9 @@ class Veiculo extends Model
     {
         return $query->where('vendido', false);
     }
+
+    public static function destaqueAleatorio(): ?self
+    {
+        return static::query()->disponivel()->with('categoria')->inRandomOrder()->first();
+    }
 }
