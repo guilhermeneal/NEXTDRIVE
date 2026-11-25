@@ -152,6 +152,37 @@
         .management-actions.compact { margin: 0; justify-content: flex-end; }
         .auth-form { max-width: 720px; margin: 0 auto; }
         .auth-actions { margin: 24px 0 0; }
+        .account-page { max-width: 1000px; margin: 8px auto 34px; }
+        .account-panel { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 5vw, 48px); border: 1px solid #49373a; border-radius: 26px; background: radial-gradient(ellipse at 92% 0%, rgba(240,68,82,.16), transparent 36%), linear-gradient(145deg, #211a1b, #171314 72%); box-shadow: 0 26px 70px rgba(0,0,0,.28); }
+        .account-panel::after { content: ""; position: absolute; z-index: -1; top: -142px; right: -98px; width: 330px; aspect-ratio: 1; border: 1px solid rgba(240,68,82,.13); border-radius: 50%; box-shadow: 0 0 0 28px rgba(240,68,82,.025), 0 0 0 58px rgba(240,68,82,.02); }
+        .account-topline, .account-status, .account-identity, .account-section-heading, .account-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .account-status { justify-content: flex-start; padding: 8px 12px; border: 1px solid rgba(93,180,125,.22); border-radius: 999px; color: #a6d4b2; background: rgba(50,112,69,.12); font-size: .75rem; font-weight: 700; }
+        .account-status span { width: 7px; height: 7px; border-radius: 50%; background: #63c784; box-shadow: 0 0 10px rgba(99,199,132,.55); }
+        .account-identity { justify-content: flex-start; margin: 36px 0 30px; }
+        .account-avatar { flex: 0 0 82px; width: 82px; height: 82px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; color: #fff; background: linear-gradient(145deg, #f04452, #8b1721); box-shadow: 0 12px 30px rgba(240,68,82,.2), inset 0 1px 0 rgba(255,255,255,.18); font-size: 2.25rem; font-weight: 850; letter-spacing: -.06em; }
+        .account-copy h1 { margin: 0 0 9px; font-size: clamp(2.2rem, 5vw, 3.55rem); line-height: 1; letter-spacing: -.065em; }
+        .account-copy p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+        .account-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .account-detail { min-width: 0; padding: 16px 18px; border: 1px solid rgba(255,255,255,.075); border-radius: 14px; background: rgba(255,255,255,.035); }
+        .account-detail span, .account-detail strong { display: block; }
+        .account-detail span { margin-bottom: 7px; color: #a99b9d; font-size: .72rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+        .account-detail strong { overflow-wrap: anywhere; color: #f6eded; font-size: .93rem; font-weight: 700; }
+        .account-section-heading { align-items: end; margin: 34px 0 15px; }
+        .account-section-heading h2 { margin: 7px 0 0; font-size: 1.4rem; letter-spacing: -.04em; }
+        .account-section-heading p { margin: 0 0 2px; color: var(--muted); font-size: .82rem; }
+        .account-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .account-shortcut { min-width: 0; min-height: 82px; padding: 15px 17px; display: flex; align-items: center; gap: 13px; border: 1px solid #3a2e30; border-radius: 15px; background: rgba(255,255,255,.035); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+        .account-shortcut:hover { transform: translateY(-2px); border-color: rgba(240,68,82,.55); background: rgba(240,68,82,.075); }
+        .shortcut-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(240,68,82,.2); border-radius: 12px; color: #ff727c; background: rgba(240,68,82,.1); font-size: 1.2rem; }
+        .shortcut-icon svg { width: 22px; height: 22px; }
+        .shortcut-copy { min-width: 0; display: grid; gap: 5px; }
+        .shortcut-copy strong { font-size: .9rem; }
+        .shortcut-copy small { color: var(--muted); font-size: .74rem; line-height: 1.4; }
+        .shortcut-arrow { margin-left: auto; color: #f04452; font-size: 1.05rem; }
+        .account-footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.09); }
+        .account-footer > span { color: #95888a; font-size: .78rem; }
+        .account-logout-button { padding: 10px 14px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid #49373a; border-radius: 999px; color: #f0dfe1; background: #211a1b; cursor: pointer; font-size: .82rem; font-weight: 700; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+        .account-logout-button:hover { border-color: #a72a36; color: #fff; background: #381a1e; }
         .button-quiet-dark { color: var(--forest); border-color: #514144; background: var(--surface); }
         .button-quiet-dark:hover { background: #302728; }
         .button-danger { color: #ff9aa1; border-color: #653038; background: #321b1e; }
@@ -214,6 +245,15 @@
             .detail-media, .detail-media img { min-height: 250px; max-height: 340px; }
             .management-row { align-items: flex-start; flex-direction: column; }
             .management-actions.compact { justify-content: flex-start; }
+            .account-page { margin: 0 auto 20px; }
+            .account-panel { border-radius: 20px; }
+            .account-identity { align-items: flex-start; gap: 15px; margin: 28px 0 22px; }
+            .account-avatar { flex-basis: 60px; width: 60px; height: 60px; border-radius: 18px; font-size: 1.7rem; }
+            .account-copy h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+            .account-copy p { font-size: .9rem; }
+            .account-details, .account-shortcuts { grid-template-columns: 1fr; }
+            .account-section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+            .account-footer { align-items: flex-start; flex-direction: column; }
             .form-grid { grid-template-columns: 1fr; }
             .form-wide { grid-column: auto; }
             .footer-inner { min-height: 76px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 5px; padding: 15px 0; }

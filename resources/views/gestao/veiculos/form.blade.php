@@ -29,7 +29,12 @@
                 @if($categorias->isEmpty())<small>Crie primeiro uma categoria para poder adicionar veículos.</small>@endif
             </label>
             <label class="form-field">Marca *
-                <input class="input" type="text" name="marca" value="{{ old('marca', $veiculo->marca) }}" maxlength="80" minlength="2" required>
+                <select class="input" name="marca" required>
+                    <option value="">Selecione uma marca</option>
+                    @foreach($marcas as $marca)
+                        <option value="{{ $marca }}" @selected(old('marca', $veiculo->marca) === $marca)>{{ $marca }}</option>
+                    @endforeach
+                </select>
             </label>
             <label class="form-field">Modelo *
                 <input class="input" type="text" name="modelo" value="{{ old('modelo', $veiculo->modelo) }}" maxlength="120" required>

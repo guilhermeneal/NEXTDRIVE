@@ -7,6 +7,7 @@ use App\Models\Veiculo;
 use App\Services\CloudinaryImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class VeiculoController extends Controller
@@ -62,8 +63,9 @@ class VeiculoController extends Controller
     {
         $veiculo = new Veiculo;
         $categorias = Categoria::query()->orderBy('nome')->get();
+        $marcas = config('veiculos.marcas');
 
-        return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
+        return view('gestao.veiculos.form', compact('veiculo', 'categorias', 'marcas'));
     }
 
     public function store(Request $request, CloudinaryImageService $cloudinary): RedirectResponse
@@ -88,13 +90,18 @@ class VeiculoController extends Controller
     public function edit(Veiculo $veiculo): View
     {
         $categorias = Categoria::query()->orderBy('nome')->get();
+        $marcas = collect(config('veiculos.marcas'))
+            ->push($veiculo->marca)
+            ->unique()
+            ->sort()
+            ->values();
 
-        return view('gestao.veiculos.form', compact('veiculo', 'categorias'));
+        return view('gestao.veiculos.form', compact('veiculo', 'categorias', 'marcas'));
     }
 
     public function update(Request $request, Veiculo $veiculo, CloudinaryImageService $cloudinary): RedirectResponse
     {
-        $dados = $this->validarVeiculo($request);
+        $dados = $this->validarVeiculo($request, $veiculo);
 
         if ($request->hasFile('imagem')) {
             try {
@@ -129,13 +136,18 @@ class VeiculoController extends Controller
             ->with('status', "O anúncio {$nome} foi eliminado.");
     }
 
-    private function validarVeiculo(Request $request): array
+    private function validarVeiculo(Request $request, ?Veiculo $veiculo = null): array
     {
         $anoMaximo = (int) now()->format('Y') + 1;
+        $marcasPermitidas = config('veiculos.marcas');
+
+        if ($veiculo?->marca && ! in_array($veiculo->marca, $marcasPermitidas, true)) {
+            $marcasPermitidas[] = $veiculo->marca;
+        }
 
         return $request->validate([
             'categoria_id' => ['required', 'integer', 'exists:categorias,id'],
-            'marca' => ['required', 'string', 'min:2', 'max:80'],
+            'marca' => ['required', 'string', 'max:80', Rule::in($marcasPermitidas)],
             'modelo' => ['required', 'string', 'min:1', 'max:120'],
             'ano' => ['required', 'integer', 'between:1900,'.$anoMaximo],
             'preco' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
@@ -145,6 +157,7 @@ class VeiculoController extends Controller
             'vendido' => ['sometimes', 'boolean'],
         ], [
             'categoria_id.required' => 'Selecione uma categoria.',
+            'marca.in' => 'Selecione uma marca da lista.',
             'categoria_id.exists' => 'A categoria selecionada já não existe.',
             'marca.required' => 'Indique a marca do veículo.',
             'marca.min' => 'A marca deve ter pelo menos 2 caracteres.',
