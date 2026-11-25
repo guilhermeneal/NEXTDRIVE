@@ -1,4 +1,4 @@
-FROM php:8.3-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 RUN apk add --no-cache nginx supervisor curl \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS curl-dev libxml2-dev oniguruma-dev \
