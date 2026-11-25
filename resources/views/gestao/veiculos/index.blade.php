@@ -38,5 +38,5 @@
         @endforelse
     </div>
 
-    <div class="pagination">{{ $veiculos->links() }}</div>
+    <div class="pagination">{{ $veiculos->links('pagination.nextdrive') }}</div>
 @endsection

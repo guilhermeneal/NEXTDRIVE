@@ -109,7 +109,7 @@
                     </article>
                 @endforeach
             </section>
-            <div class="pagination">{{ $veiculos->links() }}</div>
+            <div class="pagination">{{ $veiculos->links('pagination.nextdrive') }}</div>
         @else
             <div class="empty">
                 <strong>Ainda não há veículos no inventário.</strong>

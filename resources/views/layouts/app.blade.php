@@ -126,6 +126,16 @@
         .empty strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 1.08rem; }
         .empty p { margin: 0; line-height: 1.6; }
         .pagination { margin-top: 26px; }
+        .pagination-nav { padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+        .pagination-summary { margin: 0; color: var(--muted); font-size: .82rem; }
+        .pagination-summary strong { color: var(--ink); }
+        .pagination-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+        .pagination-page, .pagination-control { min-width: 38px; min-height: 38px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #211b1c; font-size: .83rem; font-weight: 700; transition: border-color .18s ease, background .18s ease, color .18s ease; }
+        .pagination-control { padding: 0 13px; }
+        .pagination-page:hover, .pagination-control:not(.is-disabled):hover { border-color: var(--forest); color: #fff; background: var(--forest); }
+        .pagination-page.is-current { border-color: var(--lime); color: #1b1112; background: var(--lime); }
+        .pagination-control.is-disabled { color: #75696b; background: #191516; cursor: not-allowed; }
+        .pagination-ellipsis { min-width: 22px; color: var(--muted); text-align: center; }
 
         .detail-back { margin: 0 0 18px; color: #6e5a5b; font-size: .88rem; font-weight: 650; }
         .detail-back:hover { color: #a11e2b; }
@@ -239,6 +249,8 @@
             .filters .button { width: 100%; }
             .sort-label { width: 100%; }
             .button-sort { flex: 1 1 calc(50% - 9px); padding: 0 10px; }
+            .pagination-nav { align-items: flex-start; flex-direction: column; }
+            .pagination-links { justify-content: flex-start; }
             .grid { grid-template-columns: 1fr; gap: 15px; }
             .card-media { aspect-ratio: 1.75; }
             .detail { grid-template-columns: 1fr; border-radius: 20px; }
