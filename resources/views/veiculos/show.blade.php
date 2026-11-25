@@ -3,20 +3,24 @@
 @section('title', $veiculo->marca.' '.$veiculo->modelo.' · NextDrive')
 
 @section('content')
-    <a class="detail-back" href="{{ route('veiculos.index') }}">← Voltar ao inventário</a>
+    <div class="detail-toolbar">
+        <a class="detail-back" href="{{ route('veiculos.index') }}">
+            <span aria-hidden="true">←</span> Voltar ao inventário
+        </a>
 
-    @auth
-        @if(auth()->user()->is_admin)
-        <div class="management-actions">
-            <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.edit', $veiculo) }}">Editar anúncio</a>
-            <form method="POST" action="{{ route('gestao.veiculos.destroy', $veiculo) }}">
-                @csrf
-                @method('DELETE')
-                <button class="button button-danger" type="submit">Eliminar anúncio</button>
-            </form>
-        </div>
-    @endif
-    @endauth
+        @auth
+            @if(auth()->user()->is_admin)
+                <div class="management-actions compact">
+                    <a class="button button-quiet-dark" href="{{ route('gestao.veiculos.edit', $veiculo) }}">Editar anúncio</a>
+                    <form method="POST" action="{{ route('gestao.veiculos.destroy', $veiculo) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button class="button button-danger" type="submit">Eliminar anúncio</button>
+                    </form>
+                </div>
+            @endif
+        @endauth
+    </div>
 
     <article class="detail">
         <div class="detail-media">
@@ -25,17 +29,47 @@
             @else
                 <img src="{{ asset('images/vehicle-placeholder.svg') }}" alt="Imagem não disponível">
             @endif
+            <span class="detail-image-caption">NextDrive <span aria-hidden="true">·</span> {{ $veiculo->categoria->nome }}</span>
         </div>
+
         <div class="detail-content">
-            <span class="badge">{{ $veiculo->categoria->nome }}</span>
-            <h1>{{ $veiculo->marca }} {{ $veiculo->modelo }}</h1>
-            <p class="price">{{ number_format((float) $veiculo->preco, 2, ',', '.') }} €</p>
-            <div class="detail-specs">
-                <span class="spec">{{ $veiculo->ano }}</span>
-                <span class="spec">{{ number_format($veiculo->quilometragem, 0, ',', '.') }} km</span>
+            <div class="detail-heading">
+                <span class="badge">{{ $veiculo->categoria->nome }}</span>
+                <span class="detail-status {{ $veiculo->vendido ? 'is-sold' : '' }}">
+                    <span aria-hidden="true"></span>{{ $veiculo->vendido ? 'Vendido' : 'Disponível' }}
+                </span>
             </div>
-            <p class="detail-description">{{ $veiculo->descricao }}</p>
-            <div class="contact-card">Quer saber mais sobre este veículo? <a href="mailto:contacto@nextdrive.pt">Fale com a equipa NextDrive</a>.</div>
+
+            <p class="detail-kicker">Anúncio NextDrive</p>
+            <h1>{{ $veiculo->marca }} <span>{{ $veiculo->modelo }}</span></h1>
+
+            <div class="detail-price-block">
+                <span class="detail-label">Preço</span>
+                <p class="price">{{ number_format((float) $veiculo->preco, 2, ',', '.') }} €</p>
+            </div>
+
+            <div class="detail-specs" aria-label="Características do veículo">
+                <div class="detail-spec">
+                    <span class="detail-label">Ano</span>
+                    <strong>{{ $veiculo->ano }}</strong>
+                </div>
+                <div class="detail-spec">
+                    <span class="detail-label">Quilometragem</span>
+                    <strong>{{ number_format($veiculo->quilometragem, 0, ',', '.') }} km</strong>
+                </div>
+            </div>
+
+            @if($veiculo->descricao)
+                <section class="detail-description-block">
+                    <h2>Sobre este veículo</h2>
+                    <p class="detail-description">{{ $veiculo->descricao }}</p>
+                </section>
+            @endif
+
+            <a class="button button-primary detail-contact" href="{{ route('contactos.index') }}">
+                Falar sobre este veículo <span aria-hidden="true">↗</span>
+            </a>
+            <p class="detail-contact-note">A equipa NextDrive está disponível para ajudar.</p>
         </div>
     </article>
 @endsection
