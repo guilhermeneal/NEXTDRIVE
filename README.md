@@ -48,6 +48,10 @@ Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET
 
 Os formulários de gestão aceitam imagens JPG, PNG e WebP até 5 MB. A migration `2026_11_23_000001_add_cloudinary_images_to_catalog` acrescenta os campos de imagem para veículos e categorias; execute `php artisan migrate` depois de atualizar o projeto.
 
+## Deploy no Render
+
+O deploy Docker, a configuração do Aiven e do Cloudinary e a criação do primeiro administrador estão descritos em [docs/render-setup.md](docs/render-setup.md).
+
 ## Base de dados Aiven
 
 Para criar o serviço MySQL no Aiven, configurar o `.env` com TLS e executar as migrations, segue [docs/aiven-setup.md](docs/aiven-setup.md). Mantém os dados de ligação e a palavra-passe fora do GitHub.
