@@ -9,8 +9,6 @@
         <p>Envia uma mensagem sobre um veículo, uma categoria ou qualquer questão relacionada com a NextDrive.</p>
     </section>
 
-    @include('partials.spotlight')
-
     @include('partials.feedback')
 
     <section class="contact-layout">

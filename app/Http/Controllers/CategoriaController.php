@@ -14,7 +14,16 @@ class CategoriaController extends Controller
 {
     public function index(): View
     {
-        $categorias = Categoria::query()->withCount('veiculos')->orderBy('nome')->get();
+        $categorias = Categoria::query()
+            ->withCount('veiculos')
+            ->with(['veiculos' => fn ($query) => $query
+                ->whereNotNull('imagem_url')
+                ->where('imagem_url', '!=', '')
+                ->orderBy('vendido')
+                ->orderByDesc('created_at')
+                ->limit(1)])
+            ->orderBy('nome')
+            ->get();
         $destaque = Veiculo::destaqueAleatorio();
 
         return view('categorias.index', compact('categorias', 'destaque'));

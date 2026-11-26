@@ -14,10 +14,13 @@
     <section class="grid" aria-label="Categorias de veículos">
         @forelse($categorias as $categoria)
             <article class="card category-card">
-                @if($categoria->imagem_url)
-                    <div class="card-media"><img src="{{ $categoria->imagem_url }}" alt="{{ $categoria->nome }}" loading="lazy"></div>
-                @endif
-                <div>
+                @php($veiculoImagem = $categoria->veiculos->first()?->imagem_url)
+                @php($imagemCategoria = $veiculoImagem ?: ($categoria->imagem_url ?: ($categoria->nome === 'Comerciais' ? asset('images/commercial-vehicle-placeholder.svg') : asset('images/vehicle-placeholder.svg'))))
+                <div class="card-media category-card-media">
+                    <img src="{{ $imagemCategoria }}" alt="{{ $veiculoImagem ? 'Veículo da categoria '.$categoria->nome : 'Ilustração de veículo para '.$categoria->nome }}" loading="lazy">
+                    <span class="badge">{{ $categoria->nome }}</span>
+                </div>
+                <div class="category-card-content">
                     <span class="badge">{{ $categoria->veiculos_count }} {{ $categoria->veiculos_count === 1 ? 'anúncio' : 'anúncios' }}</span>
                     <h2><a href="{{ route('categorias.show', $categoria) }}">{{ $categoria->nome }}</a></h2>
                     <p>{{ $categoria->descricao ?: 'Descubra os veículos disponíveis nesta categoria.' }}</p>
