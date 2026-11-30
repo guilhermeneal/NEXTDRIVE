@@ -11,6 +11,10 @@ class CategoriaSeeder extends Seeder
     {
         $categorias = [
             [
+                'nome' => 'Citadinos',
+                'descricao' => 'Veículos compactos e práticos para circular na cidade.',
+            ],
+            [
                 'nome' => 'Desportivos',
                 'descricao' => 'Veículos com desempenho e condução desportiva.',
             ],
@@ -25,6 +29,10 @@ class CategoriaSeeder extends Seeder
             [
                 'nome' => 'Elétricos',
                 'descricao' => 'Veículos totalmente elétricos, sem emissões pelo escape.',
+            ],
+            [
+                'nome' => 'SUV',
+                'descricao' => 'Veículos versáteis com posição de condução elevada.',
             ],
         ];
 

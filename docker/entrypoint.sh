@@ -15,6 +15,7 @@ fi
 
 php artisan config:clear
 php artisan migrate --force
+php artisan db:seed --force
 php artisan optimize
 
 exec /usr/bin/supervisord -c /etc/supervisord.conf
