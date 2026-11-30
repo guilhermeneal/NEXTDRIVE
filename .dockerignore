@@ -14,7 +14,6 @@ auth.json
 npm-debug.log
 yarn-error.log
 storage/certs
-ca.pem
 storage/logs/*.log
 storage/framework/cache/data/*
 storage/framework/sessions/*

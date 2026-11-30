@@ -34,7 +34,7 @@ services:
       - key: DB_PASSWORD
         sync: false
       - key: MYSQL_ATTR_SSL_CA
-        value: /var/www/html/aiven-ca.pem
+        value: /var/www/html/ca.pem
       - key: SESSION_DRIVER
         value: database
       - key: SESSION_SECURE_COOKIE
