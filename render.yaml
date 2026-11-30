@@ -24,17 +24,17 @@ services:
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
-        sync: false
+        value: projeto-student-0d2b.h.aivencloud.com
       - key: DB_PORT
-        sync: false
+        value: "14903"
       - key: DB_DATABASE
-        sync: false
+        value: defaultdb
       - key: DB_USERNAME
-        sync: false
+        value: avnadmin
       - key: DB_PASSWORD
         sync: false
       - key: MYSQL_ATTR_SSL_CA
-        value: /etc/secrets/aiven-ca.pem
+        value: /var/www/html/aiven-ca.pem
       - key: SESSION_DRIVER
         value: database
       - key: SESSION_SECURE_COOKIE
