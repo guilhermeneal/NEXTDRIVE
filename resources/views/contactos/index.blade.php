@@ -15,6 +15,7 @@
         <aside class="contact-info">
             <span class="eyebrow">Contacto NextDrive</span>
             <h2>Como podemos ajudar?</h2>
+            <p>Email: nextdrive@staff.pt</p>
             <p>Preenche o formulário e a tua mensagem ficará disponível para a equipa do stand.</p>
             <p class="contact-note">O formulário guarda a mensagem na plataforma. Não envia emails.</p>
         </aside>
