@@ -28,9 +28,14 @@
         @endif
     </section>
 
-    @if($categoria->imagem_url)
-        <img class="category-cover" src="{{ $categoria->imagem_url }}" alt="{{ $categoria->nome }}" loading="lazy">
-    @endif
+    @php
+        $veiculoComImagem = $categoria->veiculos->first(fn ($veiculo) => filled($veiculo->imagem_url));
+        $imagemCategoria = $categoria->imagem_url ?: $veiculoComImagem?->imagem_url;
+        $imagemCategoria ??= $categoria->nome === 'Comerciais'
+            ? asset('images/commercial-vehicle-placeholder.svg')
+            : asset('images/vehicle-placeholder.svg');
+    @endphp
+    <img class="category-cover" src="{{ $imagemCategoria }}" alt="Imagem da categoria {{ $categoria->nome }}" loading="lazy">
 
     @include('partials.spotlight')
 

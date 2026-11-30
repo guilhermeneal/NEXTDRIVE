@@ -130,6 +130,12 @@
         .detail-content .vehicle-actions { margin-top: 12px; padding: 0; }
         .detail-content .vehicle-actions .button { min-height: 48px; font-size: .95rem; }
         .detail-content .vehicle-actions-note { margin: 7px 0 0; }
+        .detail-toolbar + .spotlight { margin: 0 0 20px; grid-template-columns: 170px minmax(0, 1fr) auto; border-color: #49373a; border-radius: 18px; }
+        .detail-toolbar + .spotlight .spotlight-media,
+        .detail-toolbar + .spotlight .spotlight-media img { min-height: 148px; max-height: 148px; }
+        .detail-toolbar + .spotlight .spotlight-copy { padding: 16px 20px; }
+        .detail-toolbar + .spotlight h2 { margin: 8px 0 4px; font-size: 1.25rem; }
+        .detail-toolbar + .spotlight > .price { padding: 16px 20px; font-size: 1.2rem; }
         .button-quiet-dark { color: var(--ink); border-color: #514144; background: #292223; }
         .button-quiet-dark:hover { background: #382d2f; }
         .card-title { margin: 0 0 8px; font-size: 1.13rem; letter-spacing: -.035em; }
@@ -222,7 +228,7 @@
         .category-card h2 { margin: 13px 0 9px; font-size: 1.28rem; letter-spacing: -.04em; }
         .category-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: .86rem; }
         .category-card > .button { margin: 0 20px 20px; }
-        .category-cover { width: 100%; max-height: 420px; margin: 0 0 28px; border: 1px solid var(--line); border-radius: 22px; object-fit: cover; }
+        .category-cover { width: 100%; height: clamp(260px, 36vw, 420px); margin: 0 0 28px; border: 1px solid var(--line); border-radius: 22px; object-fit: cover; object-position: center 55%; }
         .upload-preview { width: min(100%, 420px); max-height: 260px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
         .empty .button { margin-top: 18px; }
 
@@ -354,6 +360,11 @@
             .detail-content { padding: clamp(24px, 5vw, 38px); }
         }
         @media (max-width: 640px) {
+            .detail-toolbar + .spotlight { grid-template-columns: 1fr; }
+            .detail-toolbar + .spotlight .spotlight-media,
+            .detail-toolbar + .spotlight .spotlight-media img { min-height: 165px; max-height: 165px; }
+            .detail-toolbar + .spotlight .spotlight-copy { padding: 17px 18px 6px; }
+            .detail-toolbar + .spotlight > .price { justify-self: start; padding: 8px 18px 16px; }
             .nav, .container, .footer-inner { width: min(100% - 32px, 1180px); }
             .nav { min-height: 68px; gap: 12px; }
             .brand { font-size: 1.03rem; }
