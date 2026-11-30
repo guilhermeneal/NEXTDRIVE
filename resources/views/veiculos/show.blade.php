@@ -22,8 +22,6 @@
         @endauth
     </div>
 
-    @include('partials.spotlight')
-
     <article class="detail">
         <div class="detail-media">
             @if($veiculo->imagem_url)

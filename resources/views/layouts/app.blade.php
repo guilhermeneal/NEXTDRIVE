@@ -130,11 +130,6 @@
         .detail-content .vehicle-actions { margin-top: 12px; padding: 0; }
         .detail-content .vehicle-actions .button { min-height: 48px; font-size: .95rem; }
         .detail-content .vehicle-actions-note { margin: 7px 0 0; }
-        .detail-toolbar + .spotlight { grid-template-columns: 190px minmax(0, 1fr) auto; }
-        .detail-toolbar + .spotlight .spotlight-media,
-        .detail-toolbar + .spotlight .spotlight-media img { min-height: 150px; max-height: 150px; }
-        .detail-toolbar + .spotlight .spotlight-copy { padding: 18px 22px; }
-        .detail-toolbar + .spotlight > .price { padding-right: 22px; font-size: 1.25rem; }
         .button-quiet-dark { color: var(--ink); border-color: #514144; background: #292223; }
         .button-quiet-dark:hover { background: #382d2f; }
         .card-title { margin: 0 0 8px; font-size: 1.13rem; letter-spacing: -.035em; }
@@ -193,31 +188,31 @@
         .detail-back { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: .88rem; font-weight: 700; transition: color .18s ease; }
         .detail-back span { font-size: 1.15rem; }
         .detail-back:hover { color: var(--ink); }
-        .detail { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(380px, .92fr); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, #201a1b, #171314); box-shadow: 0 26px 70px rgba(0,0,0,.28); }
-        .detail-media { position: relative; min-height: 540px; background: radial-gradient(ellipse at 50% 45%, #423537, #211b1c 70%); }
+        .detail { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, #201a1b, #171314); box-shadow: 0 26px 70px rgba(0,0,0,.28); }
+        .detail-media { position: relative; align-self: start; height: clamp(430px, 48vw, 680px); background: radial-gradient(ellipse at 50% 45%, #423537, #211b1c 70%); }
         .detail-media::after { content: ""; position: absolute; inset: 45% 0 0; pointer-events: none; background: linear-gradient(transparent, rgba(12,9,10,.7)); }
-        .detail-media img { width: 100%; height: 100%; min-height: 540px; object-fit: cover; }
+        .detail-media img { width: 100%; height: 100%; object-fit: cover; }
         .detail-image-caption { position: absolute; z-index: 1; left: 24px; bottom: 22px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #f7eeee; background: rgba(18,14,15,.6); backdrop-filter: blur(12px); font-size: .75rem; font-weight: 700; }
         .detail-image-caption span { padding: 0 4px; color: #ff727c; }
-        .detail-content { padding: clamp(28px, 4vw, 54px); align-self: center; }
+        .detail-content { min-width: 0; padding: clamp(28px, 3vw, 46px); align-self: start; }
         .detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .detail-status { display: inline-flex; align-items: center; gap: 7px; color: #9fdbad; font-size: .75rem; font-weight: 750; }
         .detail-status > span { width: 7px; height: 7px; border-radius: 50%; background: #65c982; box-shadow: 0 0 10px rgba(101,201,130,.5); }
         .detail-status.is-sold { color: #e6b5b8; }
         .detail-status.is-sold > span { background: #d36b75; box-shadow: 0 0 10px rgba(211,107,117,.4); }
-        .detail-kicker { margin: 28px 0 8px; color: #ff7b84; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-        .detail-content h1 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.45rem); line-height: .99; letter-spacing: -.065em; }
-        .detail-content h1 span { display: block; color: #c9bec0; }
-        .detail-price-block { margin: 27px 0 0; padding: 18px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .detail-kicker { margin: 22px 0 7px; color: #ff7b84; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .detail-content h1 { margin: 0; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.04; letter-spacing: -.055em; overflow-wrap: anywhere; }
+        .detail-content h1 span { color: #c9bec0; }
+        .detail-price-block { margin: 22px 0 0; padding: 16px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
         .detail-label { display: block; color: #9d9092; font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
         .detail-price-block .price { margin: 5px 0 0; color: #ff5966; font-size: clamp(1.9rem, 3vw, 2.45rem); }
-        .detail-specs { margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .detail-specs { margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .detail-spec { padding: 15px 16px; border: 1px solid #3a3032; border-radius: 14px; background: rgba(255,255,255,.035); }
         .detail-spec strong { display: block; margin-top: 7px; color: var(--ink); font-size: 1.02rem; }
-        .detail-description-block { margin-top: 25px; }
+        .detail-description-block { margin-top: 20px; }
         .detail-description-block h2 { margin: 0 0 8px; font-size: .94rem; letter-spacing: -.02em; }
         .detail-description { margin: 0; color: #bdb1b3; font-size: .88rem; line-height: 1.7; }
-        .detail-contact { width: 100%; margin-top: 26px; justify-content: space-between; padding: 0 20px; border-radius: 13px; }
+        .detail-contact { width: 100%; margin-top: 20px; justify-content: space-between; padding: 0 20px; border-radius: 13px; }
         .detail-contact span { font-size: 1.1rem; }
         .detail-contact-note { margin: 10px 0 0; color: #8f8385; font-size: .75rem; text-align: center; }
         .category-card { min-height: 0; display: flex; flex-direction: column; }
@@ -346,19 +341,19 @@
             .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .filters { grid-template-columns: 1fr 1fr; }
             .filters .search { grid-column: 1 / -1; }
-            .detail { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); }
-            .detail-media, .detail-media img { min-height: 460px; }
-            .detail-content { padding: 30px; }
+            .detail { grid-template-columns: minmax(0, 1fr) minmax(290px, .95fr); }
+            .detail-media { height: clamp(390px, 52vw, 560px); }
+            .detail-content { padding: 28px; }
             .request-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .request-card { grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; }
             .request-card-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+        @media (max-width: 760px) {
+            .detail { grid-template-columns: 1fr; }
+            .detail-media { height: clamp(300px, 54vw, 460px); }
+            .detail-content { padding: clamp(24px, 5vw, 38px); }
+        }
         @media (max-width: 640px) {
-            .detail-toolbar + .spotlight { grid-template-columns: 1fr; }
-            .detail-toolbar + .spotlight .spotlight-media,
-            .detail-toolbar + .spotlight .spotlight-media img { min-height: 180px; max-height: 180px; }
-            .detail-toolbar + .spotlight .spotlight-copy { padding: 18px 20px 8px; }
-            .detail-toolbar + .spotlight > .price { justify-self: start; padding: 8px 20px 18px; }
             .nav, .container, .footer-inner { width: min(100% - 32px, 1180px); }
             .nav { min-height: 68px; gap: 12px; }
             .brand { font-size: 1.03rem; }
@@ -392,7 +387,7 @@
             .card-media { aspect-ratio: 1.75; }
             .detail-toolbar { align-items: flex-start; flex-direction: column; }
             .detail { grid-template-columns: 1fr; border-radius: 20px; }
-            .detail-media, .detail-media img { min-height: 250px; max-height: 340px; }
+            .detail-media { height: clamp(250px, 68vw, 380px); }
             .detail-content { padding: 25px 21px 28px; }
             .detail-kicker { margin-top: 23px; }
             .detail-content h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
