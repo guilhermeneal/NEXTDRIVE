@@ -55,7 +55,6 @@ class InventarioDemoSeeder extends Seeder
                 ['Portofino', 'Desportivos', 2021, 199000, 18000],
             ],
             'Fiat' => [
-                ['500', 'Citadinos', 2022, 16900, 26000],
                 ['Panda', 'Citadinos', 2021, 12900, 39000],
                 ['600e', 'Elétricos', 2024, 31900, 8000],
                 ['Tipo', 'Familiares', 2022, 18900, 34000],
@@ -118,7 +117,6 @@ class InventarioDemoSeeder extends Seeder
                 ['Model 3 Performance', 'Desportivos', 2024, 51900, 8000],
             ],
             'Toyota' => [
-                ['Yaris', 'Citadinos', 2022, 19900, 24000],
                 ['Corolla', 'Familiares', 2023, 27900, 19000],
                 ['C-HR', 'SUV', 2022, 28900, 26000],
                 ['RAV4', 'SUV', 2023, 39900, 17000],
