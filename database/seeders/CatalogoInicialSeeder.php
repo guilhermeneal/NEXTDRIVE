@@ -37,8 +37,7 @@ class CatalogoInicialSeeder extends Seeder
                 ['Roma', 'Desportivos', 2022, 219000, 12000, 'vehicles/d1872176-6af4-4f33-a00d-f56297013dd1', 1795603855],
             ],
             'Fiat' => [
-                ['500', 'Citadinos', 2022, 16900, 26000, null, null],
-                ['Panda', 'Citadinos', 2021, 12900, 39000, 'vehicles/b794a59c-4ebe-468f-ab49-55e5dab720c4', 1795603897],
+                ['Panda', 'Citadinos', 2021, 12900, 39000, 'vehicles/b794a59c-4ebe-468f-ab49-55e5dab720c4', 1795603897]
             ],
             'Ford' => [
                 ['Kuga', 'SUV', 2023, 33900, 23000, 'vehicles/a1254c04-95a5-4c8e-ae9a-415b0f31bb8b', 1795603934],
@@ -74,8 +73,7 @@ class CatalogoInicialSeeder extends Seeder
                 ['Model Y', 'SUV', 2023, 45900, 18000, 'vehicles/78a0934b-e85f-42ec-8aac-7a372a8eeac2', 1795604150],
             ],
             'Toyota' => [
-                ['Corolla', 'Familiares', 2023, 27900, 19000, 'vehicles/aac1d8a7-fd27-4b56-91e2-2fbfa9f96c6b', 1795604177],
-                ['Yaris', 'Citadinos', 2022, 19900, 24000, null, null],
+                ['Corolla', 'Familiares', 2023, 27900, 19000, 'vehicles/aac1d8a7-fd27-4b56-91e2-2fbfa9f96c6b', 1795604177]
             ],
             'Volkswagen' => [
                 ['Golf', 'Familiares', 2023, 29900, 18000, 'vehicles/1163f15c-f98b-4b1d-9d4d-e7343929322e', 1795604209],
