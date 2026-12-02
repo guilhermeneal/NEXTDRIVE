@@ -11,7 +11,6 @@ use RuntimeException;
 
 class CloudinaryImageService
 {
-    /** @return array{imagem_url: string, imagem_public_id: string} */
     public function upload(UploadedFile $file, string $folder): array
     {
         $cloudName = config('services.cloudinary.cloud_name');
