@@ -221,13 +221,13 @@
         .detail-contact { width: 100%; margin-top: 20px; justify-content: space-between; padding: 0 20px; border-radius: 13px; }
         .detail-contact span { font-size: 1.1rem; }
         .detail-contact-note { margin: 10px 0 0; color: #8f8385; font-size: .75rem; text-align: center; }
-        .category-card { min-height: 0; display: flex; flex-direction: column; }
-        .category-card-media { aspect-ratio: 1.7; }
+        .category-card { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+        .category-card-media { flex: 0 0 auto; aspect-ratio: 1.7; }
         .category-card-media img { object-position: center 58%; }
         .category-card-content { flex: 1; padding: 19px 20px 0; }
         .category-card h2 { margin: 13px 0 9px; font-size: 1.28rem; letter-spacing: -.04em; }
-        .category-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: .86rem; }
-        .category-card > .button { margin: 0 20px 20px; }
+        .category-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; font-size: .86rem; overflow-wrap: anywhere; }
+        .category-card > .button { width: calc(100% - 40px); margin: 0 20px 20px; }
         .category-cover { width: 100%; height: clamp(260px, 36vw, 420px); margin: 0 0 28px; border: 1px solid var(--line); border-radius: 22px; object-fit: cover; object-position: center 55%; }
         .upload-preview { width: min(100%, 420px); max-height: 260px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
         .empty .button { margin-top: 18px; }
@@ -345,6 +345,9 @@
             .hero { grid-template-columns: 1fr .7fr; gap: 12px; }
             .hero-art { min-height: 180px; }
             .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .page-intro + .spotlight { grid-template-columns: minmax(180px, .75fr) minmax(0, 1.25fr); }
+            .page-intro + .spotlight > .price { grid-column: 2; justify-self: start; padding: 0 28px 22px; }
+            .page-intro + .spotlight .spotlight-copy { padding-bottom: 12px; }
             .filters { grid-template-columns: 1fr 1fr; }
             .filters .search { grid-column: 1 / -1; }
             .detail { grid-template-columns: minmax(0, 1fr) minmax(290px, .95fr); }
@@ -360,6 +363,8 @@
             .detail-content { padding: clamp(24px, 5vw, 38px); }
         }
         @media (max-width: 640px) {
+            .page-intro + .spotlight { grid-template-columns: 1fr; }
+            .page-intro + .spotlight > .price { grid-column: 1; padding: 0 20px 20px; }
             .detail-toolbar + .spotlight { grid-template-columns: 1fr; }
             .detail-toolbar + .spotlight .spotlight-media,
             .detail-toolbar + .spotlight .spotlight-media img { min-height: 165px; max-height: 165px; }
