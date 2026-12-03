@@ -89,6 +89,7 @@
         .spotlight h2 { margin: 11px 0 5px; font-size: 1.55rem; letter-spacing: -.04em; }
         .spotlight p { margin: 0; }
         .spotlight > .price { align-self: center; padding: 20px 28px 20px 12px; font-size: 1.5rem; }
+        .page-intro + .spotlight { margin-bottom: 28px; }
         .badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; color: #a11e2b; background: #f7e4e5; font-size: .72rem; font-weight: 800; letter-spacing: .015em; }
         .price { color: #9f1f2b; font-size: 1.45rem; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
 
